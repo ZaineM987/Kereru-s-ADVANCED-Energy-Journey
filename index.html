@@ -1,0 +1,2653 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+    <meta charset="UTF-8">
+    <!-- WCAG-compliant responsive viewport allowing user zoom while preserving touch-action: pan-y hygiene -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kererū's Advanced Energy & Infrastructure Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Rule 3: Macron-Verified Typography — Lora (Latin Extended-A macrons, locked 700) + Inter UI/body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Rule 5 / QA Phase 6 Mobile Hygiene: touch-action: pan-y across html, body, scroll areas, and buttons */
+        html, body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f4f7f6; /* Kererū Canopy Palette: cool mist-slate / parchment */
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-select: none;
+            overscroll-behavior-y: none;
+            color: #0f172a;
+        }
+
+        /* Lock serif headings to Lora native 700 with font-synthesis: none so macrons (ā ē ī ō ū) stay crisp */
+        h1, h2, h3, .serif-heading {
+            font-family: 'Lora', Georgia, serif;
+            font-weight: 700 !important;
+            font-synthesis: none;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+        }
+
+        /* Rule 1: Kererū Canopy Architectural Grid + Subtle Engineering Blueprint Cadence */
+        .canopy-grid {
+            background-color: #f4f7f6;
+            background-image:
+                linear-gradient(to right, rgba(6, 95, 70, 0.065) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 95, 70, 0.065) 1px, transparent 1px),
+                linear-gradient(to right, rgba(112, 26, 117, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(112, 26, 117, 0.03) 1px, transparent 1px);
+            background-size: 36px 36px, 36px 36px, 144px 144px, 144px 144px;
+            z-index: 0;
+        }
+
+        /* Subtle Canopy Emerald & Plum-Burgundy Atmospheric Glows */
+        .canopy-light-emerald {
+            position: absolute;
+            top: -12%; left: -8%;
+            width: 420px; height: 420px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.13) 0%, rgba(244, 247, 246, 0) 70%);
+            border-radius: 50%;
+            animation: pulse-canopy 7s ease-in-out infinite alternate;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .canopy-light-plum {
+            position: absolute;
+            bottom: -14%; right: -8%;
+            width: 440px; height: 440px;
+            background: radial-gradient(circle, rgba(112, 26, 117, 0.07) 0%, rgba(244, 247, 246, 0) 72%);
+            border-radius: 50%;
+            animation: pulse-canopy 9s ease-in-out infinite alternate-reverse;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes pulse-canopy {
+            0% { transform: scale(1); opacity: 0.85; }
+            100% { transform: scale(1.18); opacity: 1; }
+        }
+
+        /* Refined Composed Motion (Rule 1: Mature editorial movement, no frantic cartoon bouncing) */
+        .animate-float {
+            animation: float-composed 4.8s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+        @keyframes float-composed {
+            0% { transform: translateY(0px) rotate(-0.6deg); }
+            50% { transform: translateY(-7px) rotate(0.6deg); }
+            100% { transform: translateY(0px) rotate(-0.6deg); }
+        }
+
+        .animate-verify-pulse {
+            animation: verify-pulse 0.75s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+            transform-origin: bottom center;
+        }
+        @keyframes verify-pulse {
+            0% { transform: translateY(0px) scale(1); filter: drop-shadow(0 10px 14px rgba(6, 95, 70, 0.25)); }
+            100% { transform: translateY(-8px) scale(1.04); filter: drop-shadow(0 16px 24px rgba(16, 185, 129, 0.42)); }
+        }
+
+        .animate-canopy-glow {
+            animation: canopy-glow 3.2s ease-in-out infinite alternate;
+        }
+        @keyframes canopy-glow {
+            0% { box-shadow: 0 4px 16px rgba(6, 95, 70, 0.12); }
+            100% { box-shadow: 0 6px 26px rgba(112, 26, 117, 0.18); }
+        }
+
+        .game-btn {
+            box-shadow: 0 4px 0px rgba(15, 23, 42, 0.14);
+            transition: transform 0.12s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.12s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.18s ease, border-color 0.18s ease;
+            touch-action: pan-y;
+        }
+        .game-btn:active:not(:disabled) {
+            transform: translateY(3px) !important;
+            box-shadow: 0 1px 0px rgba(15, 23, 42, 0.14) !important;
+        }
+        .level-locked {
+            filter: grayscale(100%) opacity(0.58);
+            cursor: not-allowed;
+        }
+
+        .error-shake { animation: shake 0.38s cubic-bezier(.36, .07, .19, .97) both; }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+            40%, 60% { transform: translate3d(6px, 0, 0); }
+        }
+
+        .screen-container {
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease-in-out;
+        }
+        .slide-in-right { transform: translateX(0%); opacity: 1; pointer-events: auto; }
+        .slide-out-left { transform: translateX(-100%); opacity: 0; pointer-events: none; }
+        .slide-out-right { transform: translateX(100%); opacity: 0; pointer-events: none; }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: pop-canopy 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            z-index: 100;
+            font-size: 1.5rem;
+        }
+        @keyframes pop-canopy {
+            0% { transform: translate(-50%, -50%) scale(0.55); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot)); opacity: 0; }
+        }
+
+        /* Editorial Progress Pips (Maturing beyond juvenile giant stars while keeping clear milestone cues) */
+        .pip-complete {
+            background: linear-gradient(135deg, #065f46, #0f766e);
+            border-color: #064e3b;
+            color: #ffffff;
+            transform: scale(1.06);
+            box-shadow: 0 0 8px rgba(15, 118, 110, 0.4);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .pip-active {
+            background: linear-gradient(135deg, #701a75, #881337);
+            border-color: #581c87;
+            color: #ffffff;
+            transform: scale(1.12);
+            box-shadow: 0 0 10px rgba(112, 26, 117, 0.38);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .pip-pending {
+            background: #e2e8f0;
+            border-color: #cbd5e1;
+            color: #64748b;
+            transition: all 0.25s ease;
+        }
+
+        /* QA Phase 6 Smartphone Scroll System */
+        .scroll-area {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            touch-action: pan-y !important;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        .scroll-area, .scroll-area * {
+            touch-action: pan-y !important;
+        }
+
+        .scroll-area::-webkit-scrollbar { width: 9px; }
+        .scroll-area::-webkit-scrollbar-track { background: rgba(6, 95, 70, 0.08); border-radius: 10px; }
+        .scroll-area::-webkit-scrollbar-thumb {
+            background: rgba(6, 95, 70, 0.42);
+            border-radius: 10px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+
+        /* Crisp Emerald Focus Ring for Active TTS Narration */
+        .tts-active {
+            box-shadow: 0 0 0 5px rgba(15, 118, 110, 0.38) !important;
+            border-color: #0f766e !important;
+            transform: scale(1.012);
+            transition: all 0.22s ease-in-out;
+        }
+
+        /* Editorial Case-Brief Card Pointer */
+        .case-brief-card { position: relative; }
+        .case-brief-card::after {
+            content: '';
+            position: absolute;
+            bottom: -14px; left: 50%;
+            transform: translateX(-50%);
+            border-width: 14px 14px 0;
+            border-style: solid;
+            border-color: #ffffff transparent transparent transparent;
+            display: block; width: 0; z-index: 1;
+        }
+        .case-brief-card::before {
+            content: '';
+            position: absolute;
+            bottom: -19px; left: 50%;
+            transform: translateX(-50%);
+            border-width: 18px 18px 0;
+            border-style: solid;
+            border-color: #0f766e transparent transparent transparent;
+            display: block; width: 0; z-index: 0;
+        }
+
+        /* Muted Engineering & Canopy Ambient Motifs */
+        .canopy-motif {
+            position: absolute;
+            opacity: 0.16;
+            animation: drift-slow linear infinite;
+            pointer-events: none;
+            z-index: 0;
+            font-size: 2.6rem;
+            filter: grayscale(20%);
+        }
+        @keyframes drift-slow {
+            from { transform: translateX(-18vw) rotate(0deg); }
+            to { transform: translateX(118vw) rotate(180deg); }
+        }
+
+        #level-visual div { font-size: 3.1rem !important; line-height: 1 !important; }
+        @media (min-width: 640px) { #level-visual div { font-size: 4.2rem !important; } }
+    </style>
+</head>
+<body>
+
+    <!-- Kererū Canopy Architectural Blueprint Background -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden canopy-grid">
+        <div class="canopy-light-emerald"></div>
+        <div class="canopy-light-plum"></div>
+        <div class="canopy-motif" style="top: 15%; animation-duration: 58s;">⚡</div>
+        <div class="canopy-motif" style="top: 38%; animation-duration: 72s; animation-delay: -24s;">🌿</div>
+        <div class="canopy-motif" style="top: 60%; animation-duration: 64s; animation-delay: -12s;">🌉</div>
+        <div class="canopy-motif" style="top: 80%; animation-duration: 80s; animation-delay: -38s;">📐</div>
+        <div class="absolute bottom-0 w-full h-2/5 bg-gradient-to-t from-emerald-950/[0.06] via-teal-900/[0.025] to-transparent"></div>
+    </div>
+
+    <!-- =========================================================================
+         AOTEAROA WILDLIFE SVGs (Flagship Kererū + 9 Senior Field Guides)
+         ========================================================================= -->
+
+    <!-- Flagship Kererū SVG Template (Gradient IDs uniquely scoped per instance via getScopedKereruSvg) -->
+    <template id="svg-kereru">
+        <svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" aria-label="Kererū">
+            <defs>
+                <linearGradient id="kereruHeadGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#0d9488"/>
+                    <stop offset="55%" stop-color="#065f46"/>
+                    <stop offset="100%" stop-color="#064e3b"/>
+                </linearGradient>
+                <linearGradient id="kereruSheenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#86198f"/>
+                    <stop offset="55%" stop-color="#701a75"/>
+                    <stop offset="100%" stop-color="#881337"/>
+                </linearGradient>
+                <linearGradient id="kereruWingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#0f766e"/>
+                    <stop offset="50%" stop-color="#115e59"/>
+                    <stop offset="100%" stop-color="#334155"/>
+                </linearGradient>
+            </defs>
+            <!-- Tail feathers (deep slate-emerald with dark terminal band) -->
+            <path d="M35,88 L15,110 L39,106 L48,93 Z" fill="#1e293b"/>
+            <path d="M23,102 L42,96" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+            <!-- Rounded plump kererū torso -->
+            <ellipse cx="62" cy="72" rx="31" ry="32" fill="url(#kereruWingGrad)"/>
+            <!-- Crisp snow-white chest singlet (signature Kererū plumage) -->
+            <path d="M44,54 C40,70 46,96 64,102 C82,102 90,84 85,62 C76,56 54,54 44,54 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+            <!-- Iridescent bronze-plum neck collar / sheen -->
+            <path d="M41,49 C49,61 74,63 85,54 C82,45 73,41 62,41 C51,41 44,44 41,49 Z" fill="url(#kereruSheenGrad)"/>
+            <path d="M47,52 Q63,58 80,53" stroke="#d946ef" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.45"/>
+            <!-- Layered wing with subtle slate-teal covert feathers -->
+            <path d="M33,62 C25,74 30,91 48,94 C58,86 56,66 44,58 Z" fill="#0f766e" stroke="#064e3b" stroke-width="1.4"/>
+            <path d="M36,71 Q45,75 51,70 M35,80 Q44,84 51,79" stroke="#5eead4" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.5"/>
+            <!-- Engineering & Energy Grid Node Medallion on chest -->
+            <circle cx="67" cy="76" r="8.5" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+            <path d="M67,70.5 L64,76 L67.4,76 L65.8,81.5 L71,75 L67.6,75 Z" fill="#701a75"/>
+            <!-- Iridescent emerald-teal head -->
+            <circle cx="62" cy="34" r="18.5" fill="url(#kereruHeadGrad)"/>
+            <path d="M51,23 Q62,17 73,23" stroke="#5eead4" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.45"/>
+            <!-- Crimson eye ring & alert eye with catchlight -->
+            <circle cx="69" cy="32" r="4.5" fill="#be123c"/>
+            <circle cx="69" cy="32" r="2.8" fill="#0f172a"/>
+            <circle cx="70.1" cy="30.9" r="1" fill="#ffffff"/>
+            <!-- Crimson Kererū beak with pale orange-rose tip -->
+            <path d="M78,31 Q92,32 95,37 Q88,41 77,39 Z" fill="#be123c"/>
+            <path d="M88,33.5 Q94,35 95,37 Q91,39 87,38.5 Z" fill="#fb7185"/>
+            <!-- Sturdy crimson-rose feet -->
+            <path d="M54,102 L51,111 M58,103 L58,112 M70,103 L70,112 M74,102 L77,111" stroke="#be123c" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>
+    </template>
+
+    <template id="svg-kekeno">
+        <svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" aria-label="Kekeno">
+            <path d="M12,84 C30,94 70,94 80,68 C90,40 76,20 60,25 C50,28 45,45 35,55 C20,70 12,70 12,84 Z" fill="#4f4946"/>
+            <path d="M24,78 C40,86 64,84 72,66" stroke="#6c6460" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.6"/>
+            <path d="M40,70 C50,86 70,80 60,65 Z" fill="#322e2c"/>
+            <circle cx="65" cy="35" r="3.2" fill="#000"/>
+            <circle cx="66" cy="34" r="1" fill="#fff"/>
+            <circle cx="80" cy="33" r="3.8" fill="#1a1a1a"/>
+            <path d="M82,36 L95,39 M82,39 L93,45 M80,41 L90,48" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+    </template>
+
+    <template id="svg-kiwi">
+        <svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" aria-label="Kiwi">
+            <path d="M42,76 L42,91 M36,91 L48,91 M60,76 L60,91 M54,91 L66,91" stroke="#c86d32" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="52" cy="56" rx="34" ry="25" fill="#634537"/>
+            <path d="M35,50 Q52,44 70,52 M38,60 Q54,56 72,62" stroke="#4a3126" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+            <circle cx="26" cy="45" r="15" fill="#634537"/>
+            <path d="M13,50 Q6,66 3,82" stroke="#e8c39e" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="21" cy="42" r="2.8" fill="#000"/>
+            <circle cx="22" cy="41" r="0.9" fill="#fff"/>
+        </svg>
+    </template>
+
+    <template id="svg-huntaway">
+        <svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" aria-label="Huntaway">
+            <path d="M30,90 L30,50 C30,30 50,30 60,35 C75,40 85,50 85,70 L85,90 Z" fill="#1b1b1b"/>
+            <path d="M60,65 C75,65 85,75 85,90 L60,90 Z" fill="#c9752d"/>
+            <circle cx="56" cy="40" r="4" fill="#c9752d"/>
+            <path d="M75,55 C85,55 85,65 85,70 C75,70 70,65 75,55 Z" fill="#c9752d"/>
+            <path d="M35,35 C25,45 25,60 35,55 Z" fill="#111111"/>
+            <circle cx="85" cy="55" r="3.2" fill="#000"/>
+            <circle cx="65" cy="45" r="2.8" fill="#fff"/>
+            <circle cx="66" cy="45" r="1.6" fill="#000"/>
+            <rect x="33" y="64" width="32" height="6" rx="3" fill="#0f766e"/>
+        </svg>
+    </template>
+
+    <template id="svg-kea">
+        <svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" aria-label="Kea">
+            <path d="M40,80 L40,90 M55,80 L55,90" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+            <path d="M20,60 L6,86 L26,75 Z" fill="#465936"/>
+            <ellipse cx="46" cy="55" rx="25" ry="30" fill="#5e6e44"/>
+            <path d="M40,55 C55,55 60,70 45,76 Z" fill="#e05d15"/>
+            <circle cx="61" cy="35" r="18" fill="#5e6e44"/>
+            <path d="M76,30 C92,30 92,50 80,56 C85,45 80,40 75,40 Z" fill="#3f3f46"/>
+            <circle cx="66" cy="32" r="2.8" fill="#000"/>
+            <circle cx="67" cy="31" r="0.9" fill="#fff"/>
+            <circle cx="55" cy="40" r="4" fill="#d95e16" opacity="0.6"/>
+        </svg>
+    </template>
+
+    <template id="svg-whio">
+        <svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" aria-label="Whio">
+            <ellipse cx="50" cy="60" rx="35" ry="25" fill="#52687c"/>
+            <circle cx="75" cy="40" r="15" fill="#52687c"/>
+            <path d="M68,54 Q78,78 40,84 Z" fill="#8b4e2b"/>
+            <path d="M85,35 Q98,40 88,45 Z" fill="#f3d5c5"/>
+            <circle cx="78" cy="35" r="3" fill="#facc15"/>
+            <circle cx="78" cy="35" r="1.5" fill="#000"/>
+        </svg>
+    </template>
+
+    <template id="svg-tui">
+        <svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" aria-label="Tūī">
+            <path d="M28,80 Q50,90 66,70 Q76,40 60,28 Q40,28 28,50 Z" fill="#172c3c"/>
+            <path d="M36,56 Q52,48 64,62" stroke="#0d9488" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.55"/>
+            <circle cx="56" cy="58" r="6.5" fill="#ffffff" filter="drop-shadow(0 2px 2px rgba(0,0,0,0.3))"/>
+            <circle cx="64" cy="35" r="2.4" fill="#000"/>
+            <circle cx="65" cy="34" r="0.8" fill="#fff"/>
+            <path d="M68,32 Q86,35 68,40 Z" fill="#111827"/>
+        </svg>
+    </template>
+
+    <template id="svg-ruru">
+        <svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" aria-label="Ruru">
+            <ellipse cx="50" cy="66" rx="30" ry="25" fill="#5c4033"/>
+            <path d="M35,62 Q50,68 65,62 M38,74 Q50,79 62,74" stroke="#d6b98c" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.65"/>
+            <circle cx="50" cy="36" r="22" fill="#4a3020"/>
+            <circle cx="40" cy="36" r="8.5" fill="#f5c531"/>
+            <circle cx="60" cy="36" r="8.5" fill="#f5c531"/>
+            <circle cx="40" cy="36" r="3.4" fill="#000"/>
+            <circle cx="60" cy="36" r="3.4" fill="#000"/>
+            <circle cx="41" cy="35" r="1" fill="#fff"/>
+            <circle cx="61" cy="35" r="1" fill="#fff"/>
+            <path d="M45,46 L55,46 L50,55 Z" fill="#1f2937"/>
+        </svg>
+    </template>
+
+    <template id="svg-takahe">
+        <svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" aria-label="Takahē">
+            <ellipse cx="45" cy="60" rx="35" ry="30" fill="#1e4073"/>
+            <path d="M24,54 Q46,42 66,58" stroke="#0f766e" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.7"/>
+            <ellipse cx="70" cy="40" rx="15" ry="18" fill="#1e4073"/>
+            <path d="M80,29 Q96,45 80,55 Z" fill="#c82828"/>
+            <circle cx="74" cy="35" r="2.8" fill="#000"/>
+            <circle cx="75" cy="34" r="0.9" fill="#fff"/>
+            <path d="M35,80 L35,95 M55,80 L55,95" stroke="#c82828" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+    </template>
+
+    <template id="svg-piwakawaka">
+        <svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" aria-label="Pīwakawaka">
+            <path d="M40,55 C40,40 50,30 65,30 C75,30 80,40 75,55 C70,70 50,75 40,55 Z" fill="#8B5A2B"/>
+            <path d="M60,35 C70,35 75,45 70,55 Z" fill="#4A3020"/>
+            <ellipse cx="55" cy="50" rx="15" ry="10" fill="#E6DCC8"/>
+            <path d="M75,45 L85,42 L78,50 Z" fill="#333"/>
+            <circle cx="65" cy="40" r="3" fill="#000"/>
+            <circle cx="66" cy="39" r="1" fill="#fff"/>
+            <path d="M45,55 C20,40 10,60 15,80 C30,70 45,75 55,65 Z" fill="#A08060"/>
+            <path d="M15,80 C25,85 45,85 55,75" fill="none" stroke="#fff" stroke-width="2"/>
+            <path d="M50,70 L45,85 M55,70 L55,85" stroke="#333" stroke-width="2"/>
+        </svg>
+    </template>
+
+    <!-- =========================================================================
+         5-CONTROL TOP-RIGHT BAR (Decoupled Music & SFX + Senior Cadence + TTS)
+         ========================================================================= -->
+    <div class="absolute top-2 sm:top-4 right-2 sm:right-4 z-[60] flex gap-1 sm:gap-2.5 pointer-events-auto items-center">
+        <button id="btn-educator" type="button" class="game-btn bg-fuchsia-900 hover:bg-fuchsia-800 text-white rounded-full w-9 h-9 sm:w-14 sm:h-14 flex items-center justify-center text-base sm:text-2xl border-2 border-white shadow-md" title="Educator Notes, Citations & Voice Settings" aria-label="Educator Notes">🎓</button>
+        <button id="btn-music" type="button" class="game-btn bg-slate-600 hover:bg-slate-500 text-white rounded-full w-9 h-9 sm:w-14 sm:h-14 flex items-center justify-center text-base sm:text-2xl border-2 border-white shadow-md" title="Ambient Background Music (Off)" aria-label="Toggle Ambient Music">🎵</button>
+        <button id="btn-sfx" type="button" class="game-btn bg-teal-700 hover:bg-teal-600 text-white rounded-full w-9 h-9 sm:w-14 sm:h-14 flex items-center justify-center text-base sm:text-2xl border-2 border-white shadow-md" title="Interactive Sound Effects (On)" aria-label="Toggle Sound Effects">🔔</button>
+        <button id="btn-speed" type="button" class="game-btn bg-emerald-800 hover:bg-emerald-700 text-white rounded-full px-2 sm:px-4 h-9 sm:h-14 flex items-center justify-center gap-1 text-sm sm:text-lg font-bold border-2 border-white shadow-md" title="Voice Speed: Normal 1.04x (Default for Ages 15–18)">
+            <span id="speed-icon">🗣️</span>
+            <span id="speed-label" class="hidden sm:inline text-xs sm:text-sm tracking-tight">Normal</span>
+        </button>
+        <button id="btn-speech" type="button" class="game-btn bg-rose-800 hover:bg-rose-700 text-white rounded-full w-9 h-9 sm:w-14 sm:h-14 flex items-center justify-center text-base sm:text-2xl border-2 border-white shadow-md" title="Read Aloud / Stop" aria-label="Read Aloud">🔊</button>
+    </div>
+
+    <!-- =========================================================================
+         MAIN HUB SCREEN
+         ========================================================================= -->
+    <div id="screen-hub" class="screen-container slide-in-right absolute inset-0 flex flex-col items-center pt-14 sm:pt-20 pb-4 z-20 pointer-events-none">
+        <div class="bg-white/95 p-4 sm:p-6 rounded-2xl sm:rounded-3xl shadow-xl border-2 sm:border-4 border-emerald-700/25 mb-3.5 text-center max-w-4xl mx-3 sm:mx-4 z-10 shrink-0 mt-2 sm:mt-0 relative overflow-hidden pointer-events-auto">
+            <!-- Signature Kererū Plumage Accent Bar -->
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-700 via-teal-600 to-fuchsia-900"></div>
+
+            <div class="flex flex-col items-center mt-1">
+                <div id="hub-badge" class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-950 border border-emerald-200 rounded-full px-3.5 py-1 text-xs sm:text-sm font-bold uppercase tracking-wider mb-2">
+                    <span id="hub-kereru-mini" class="inline-flex items-center justify-center w-6 h-6"></span>
+                    <span>Ages 15–18 • NZC Levels 6–8 • Core 50 Systems</span>
+                </div>
+            </div>
+
+            <!-- Rule 3: Macron-safe gradient heading with pt-1.5 pb-0.5 so macrons on Kererū never clip -->
+            <h1 class="text-2xl sm:text-4xl lg:text-[2.65rem] text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 via-teal-700 to-fuchsia-900 pt-1.5 pb-0.5 mb-2 serif-heading">
+                Kererū's Advanced Energy &amp; Infrastructure Journey
+            </h1>
+
+            <p class="text-slate-700 text-sm sm:text-lg font-medium max-w-3xl mx-auto leading-relaxed" id="hub-instruction">
+                Kia ora, Systems Analyst! Step into Aotearoa's power grids, water lifelines, transport corridors, and seismic cities to evaluate 50 multi-variable engineering briefs across 10 modules.
+            </p>
+
+            <!-- Hub Utility & Progress Strip -->
+            <div class="mt-3 sm:mt-4 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+                <span id="hub-progress-pill" class="inline-flex items-center gap-1.5 bg-slate-100 text-slate-800 border border-slate-300 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-bold">
+                    📊 Modules Cleared: 0 / 10
+                </span>
+                <button id="btn-qa-unlock" type="button" class="game-btn bg-slate-800 hover:bg-slate-700 text-emerald-200 rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold border-2 border-emerald-500/60 shadow-sm flex items-center gap-1.5" title="Unlock all 10 modules for QA testing or classroom walkthroughs">
+                    <span id="qa-unlock-icon">🔓</span>
+                    <span id="qa-unlock-label">QA Unlock All</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="map-nodes" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 relative z-10 w-full max-w-5xl px-3 sm:px-4 overflow-y-auto scroll-area flex-1 min-h-0 pb-36 sm:pb-16 pointer-events-auto"></div>
+    </div>
+
+    <!-- =========================================================================
+         LEVEL PLAY SCREEN (Rule 5: pt-24 sm:pt-24 + max-w-[40%] sm:max-w-[50%] top-left)
+         ========================================================================= -->
+    <div id="screen-level" class="screen-container slide-out-right absolute inset-0 flex flex-col z-10 pt-24 sm:pt-24 pointer-events-none">
+        <!-- Top-Left Back + Progress Bar capped at max-w-[40%] on 320px to clear 5 top-right buttons -->
+        <div class="absolute top-2 sm:top-4 left-2 sm:left-4 z-50 flex flex-col sm:flex-row items-start sm:items-center gap-1.5 sm:gap-2.5 pointer-events-auto max-w-[40%] sm:max-w-[50%]">
+            <button id="btn-back" type="button" class="game-btn bg-slate-800 hover:bg-slate-700 text-white rounded-full px-3 py-1.5 sm:px-5 sm:py-2.5 font-bold text-xs sm:text-base border-2 border-white whitespace-nowrap shadow-md">⬅️ Modules</button>
+            <div id="level-progress" class="bg-white/95 rounded-full px-2 sm:px-3.5 py-1 sm:py-1.5 flex items-center gap-1 sm:gap-1.5 shadow-md border-2 border-emerald-700/25 min-h-[28px] sm:min-h-[40px] flex-wrap"></div>
+        </div>
+
+        <div class="relative flex-1 min-h-0 block px-3 py-3 sm:p-6 overflow-y-auto scroll-area z-10 w-full pointer-events-auto" id="level-playarea">
+            <div class="flex flex-col items-center justify-start w-full max-w-4xl mx-auto">
+                <!-- Case Brief Prompt Card (Refined border-2 sm:border-4 editorial frame) -->
+                <div id="instruction-box" class="case-brief-card bg-white/95 p-4 sm:p-7 rounded-2xl sm:rounded-3xl shadow-lg border-2 sm:border-4 border-teal-700 text-left sm:text-center w-full mb-5 sm:mb-7 transition-all duration-300 z-20 cursor-pointer" title="Tap to read or replay case brief">
+                    <div class="flex flex-wrap items-center justify-start sm:justify-center gap-2 mb-2.5">
+                        <span id="solo-badge" class="inline-block bg-fuchsia-900 text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full"></span>
+                        <span id="concept-badge" class="inline-block bg-emerald-50 text-emerald-900 text-[11px] sm:text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-emerald-200"></span>
+                    </div>
+                    <p id="level-instruction" class="text-base sm:text-xl lg:text-[1.45rem] text-slate-900 leading-snug serif-heading"></p>
+                </div>
+
+                <!-- Compact Guide & Concept Visual Row -->
+                <div class="flex items-center justify-center gap-4 sm:gap-7 mb-4 sm:mb-6 z-10">
+                    <div id="level-character" class="transform scale-90 sm:scale-100 origin-bottom"></div>
+                    <div id="level-visual" class="bg-white/95 p-3.5 sm:p-5 rounded-2xl shadow-md border-2 border-emerald-700/20 text-center flex items-center justify-center min-w-[78px] min-h-[78px] sm:min-w-[96px] sm:min-h-[96px] transition-transform duration-200 animate-canopy-glow"></div>
+                </div>
+
+                <!-- Dual-Coded Germane Feedback Banner (Analytical Hint / Principle Synthesis) -->
+                <div id="field-clue-banner" class="hidden w-full max-w-3xl mb-4 px-4 py-3.5 sm:px-5 sm:py-4 rounded-2xl border-2 text-left shadow-md transition-all duration-300">
+                    <p id="field-clue-text" class="text-sm sm:text-base font-semibold leading-relaxed"></p>
+                </div>
+
+                <!-- Tactile Editorial Option Cards + 1-Tap Listen Buttons -->
+                <div id="level-options" class="flex flex-col w-full max-w-3xl gap-3 sm:gap-3.5 shrink-0 px-0.5 sm:px-1"></div>
+
+                <!-- Rule 5: Explicit 45svh bottom scroll cushion + subtle swipe cue -->
+                <div class="w-full h-[45svh] shrink-0 pointer-events-none flex items-start justify-center pt-6">
+                    <span class="text-xs sm:text-sm font-medium text-emerald-900/70 bg-white/80 border border-emerald-200 rounded-full px-4 py-1.5 shadow-sm">
+                        ↕️ Swipe vertically to compare all three engineering options
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div id="loading-overlay" class="absolute inset-0 bg-slate-900/75 backdrop-blur-md z-[55] hidden flex-col items-center justify-center transition-opacity duration-300 opacity-0 pointer-events-auto">
+            <div class="text-5xl sm:text-6xl animate-spin mb-5">⚙️</div>
+            <h3 class="text-xl sm:text-3xl text-emerald-50 bg-emerald-900/95 px-8 py-3.5 rounded-full shadow-2xl border-2 border-teal-400 serif-heading">Loading Next Case Brief...</h3>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         MODULE COMPLETION MODAL (Levels 1–9)
+         ========================================================================= -->
+    <div id="modal-success" class="absolute inset-0 bg-slate-900/60 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto p-4">
+        <div class="bg-white p-7 sm:p-9 rounded-3xl shadow-2xl border-4 border-emerald-700 text-center max-w-md w-full transform transition-transform duration-200 scale-90" id="success-box">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-4xl mb-4">🌿</div>
+            <h2 class="text-2xl sm:text-3xl text-emerald-900 pt-1 pb-0.5 mb-2 serif-heading" id="success-title">Ka pai! Module Verified</h2>
+            <p class="text-base sm:text-lg font-medium text-slate-700 mb-4" id="success-msg">You evaluated all 5 engineering case briefs in this module.</p>
+            <div id="success-mastery-badge" class="inline-block bg-fuchsia-50 text-fuchsia-950 border border-fuchsia-200 rounded-full px-4 py-1.5 text-sm font-bold mb-6"></div>
+            <button id="btn-next" type="button" class="game-btn bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-lg sm:text-xl py-3.5 px-8 rounded-full border-2 border-white w-full shadow-lg">Continue to Module Map</button>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         FINALE MODAL (Module 10 Concept #50)
+         ========================================================================= -->
+    <div id="modal-finale" class="absolute inset-0 bg-slate-900/75 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto p-4">
+        <div class="bg-white p-7 sm:p-9 rounded-3xl shadow-2xl border-4 border-fuchsia-900 text-center max-w-lg w-full transform transition-transform duration-200 scale-90 relative overflow-hidden" id="finale-box">
+            <div class="absolute inset-0 canopy-grid opacity-45 pointer-events-none"></div>
+            <div class="absolute top-0 left-0 w-full h-2.5 bg-gradient-to-r from-emerald-700 via-teal-600 to-fuchsia-900"></div>
+            <div id="finale-kereru" class="flex justify-center mb-3 relative z-10"></div>
+            <h2 class="text-2xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 via-teal-700 to-fuchsia-900 pt-1.5 pb-0.5 mb-2.5 relative z-10 serif-heading">Tino Pai Rawa Atu!</h2>
+            <p class="text-base sm:text-lg font-medium text-slate-700 mb-4 relative z-10">You have completed Kererū's Advanced Energy &amp; Infrastructure Journey—synthesising all 50 senior-secondary principles across power grids, civil resilience, and kaitiakitanga.</p>
+            <div id="finale-mastery-badge" class="inline-block bg-emerald-50 text-emerald-950 border border-emerald-300 rounded-full px-4 py-1.5 text-sm font-bold mb-6 relative z-10"></div>
+            <button id="btn-restart" type="button" class="game-btn bg-fuchsia-900 hover:bg-fuchsia-800 text-white font-bold text-lg sm:text-xl py-3.5 px-8 rounded-full border-2 border-white w-full shadow-xl relative z-10">Reset &amp; Replay Journey</button>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         EDUCATOR NOTES MODAL (5 Academic Citations, Auto-Read & Voice Calibration)
+         ========================================================================= -->
+    <div id="modal-educator" class="absolute inset-0 bg-slate-900/65 flex items-center justify-center z-[80] hidden backdrop-blur-md pointer-events-auto p-3">
+        <div class="bg-white p-5 sm:p-8 rounded-3xl shadow-2xl border-4 border-emerald-800 max-w-3xl w-full transform transition-transform duration-200 scale-90 max-h-[90vh] overflow-y-auto scroll-area" id="educator-box">
+            <h2 class="text-2xl sm:text-3xl text-emerald-950 pt-1 pb-0.5 mb-5 text-center serif-heading">Educator Notes: Senior CLT, SOLO Alignment &amp; Audio Engine</h2>
+
+            <!-- Single-Voice Pure English Equivalent Audio Calibration Panel -->
+            <div class="bg-emerald-50/90 border-2 border-emerald-200 rounded-2xl p-4 sm:p-5 mb-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h3 class="text-base sm:text-lg text-emerald-950 serif-heading">🔊 Pure English Equivalent Single-Voice Audio</h3>
+                    <span id="active-voice-badge" class="inline-block bg-white text-emerald-900 border border-emerald-300 rounded-full px-3 py-1 text-xs font-bold">Detecting English voice...</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 mb-3 leading-relaxed">
+                    On-screen text preserves authentic macron-verified Te Reo Māori kupu for cultural literacy, while spoken narration uses one continuous English voice (prioritising <strong>en-NZ → en-AU → en-GB → en-IE/en-ZA → en-US</strong>) that renders 100% of Te Reo Māori terms—including <strong>Kererū</strong>—into natural English equivalents to eliminate distorted TTS consonants. Background Music (🎵, 92 BPM, off by default) and Interactive SFX (🔔, on by default) toggle independently.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center mb-3">
+                    <select id="voice-select" class="flex-1 bg-white border-2 border-emerald-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-700" aria-label="Select Read-Aloud Voice"></select>
+                    <button id="btn-test-voice" type="button" class="game-btn bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl border-2 border-white shadow-sm whitespace-nowrap">
+                        🔊 Test Read-Aloud
+                    </button>
+                </div>
+                <!-- Auto-Read Toggle honouring Kalyuga's Redundancy Effect for fluent senior readers -->
+                <div class="flex items-center justify-between gap-3 bg-white/90 border border-emerald-200 rounded-xl px-3.5 py-2.5">
+                    <div>
+                        <div class="text-xs sm:text-sm font-bold text-slate-800">Auto-Read Case Briefs on Load</div>
+                        <div class="text-[11px] sm:text-xs text-slate-600">On by default for accessibility. Switch off to avoid the Redundancy Effect during silent study; 1-tap 🔊 buttons remain active.</div>
+                    </div>
+                    <button id="btn-toggle-autoread" type="button" class="game-btn bg-emerald-700 text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full border-2 border-white shrink-0" aria-pressed="true">Auto-Read: ON</button>
+                </div>
+            </div>
+
+            <div class="text-slate-800 space-y-3.5 mb-6 text-xs sm:text-sm leading-relaxed">
+                <p>
+                    <strong>Kererū's Advanced Energy &amp; Infrastructure Journey</strong> scales <strong>50 Core Engineering Concepts across 10 modules</strong> for senior secondary learners aged <strong>15–18 (NZ Curriculum Levels 6–8 / Years 11–13)</strong>, aligned to NCEA Levels 1–3 and Aotearoa New Zealand's staged transition toward the Year 11 Foundational Award (2028), NZCE (2029), and NZACE (2030).
+                </p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong>Avoiding Expertise Reversal (Kalyuga et al., 2003):</strong> Elementary metaphors are replaced with 28–48 word multi-variable engineering briefs incorporating 3–5 interacting physical, environmental, and economic constraints alongside structurally balanced, partially-true distractors.</li>
+                    <li><strong>Guidance Fading &amp; Self-Explanation (Renkl &amp; Atkinson, 2003):</strong> Diagnostic <em>Analytical Hints</em> progressively fade from explicit mechanism cues (Modules 1–2) to variable-interaction flags (Modules 3–8) to Socratic self-explanation prompts (Modules 9–10), paired with collegial <em>Principle Syntheses</em> upon verification.</li>
+                    <li><strong>SOLO Taxonomy Progression (Biggs &amp; Collis, 1982):</strong> Modules 1–2 target <em>Multistructural (Achieved)</em> application; Modules 3–8 target <em>Relational (Merit)</em> multi-variable diagnosis; Modules 9–10 target <em>Extended Abstract (Excellence)</em> systemic trade-offs, seismic resilience, and Te Tiriti / kaitiakitanga governance.</li>
+                </ul>
+
+                <div class="bg-fuchsia-50/70 border-2 border-fuchsia-200 rounded-2xl p-4 mt-3">
+                    <h3 class="text-sm sm:text-base text-fuchsia-950 mb-2 serif-heading">Peer-Reviewed Academic References</h3>
+                    <ol class="list-decimal pl-5 space-y-1.5 text-[11px] sm:text-xs text-slate-700">
+                        <li>
+                            <strong>Primary Modern CLT Synthesis:</strong> Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (2019). Cognitive Architecture and Instructional Design: 20 Years Later. <em>Educational Psychology Review</em>, 31(2), 261–292.
+                            <span class="text-teal-800 break-all">https://doi.org/10.1007/s10648-019-09465-5</span>
+                        </li>
+                        <li>
+                            <strong>Foundational CLT Architecture:</strong> Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (1998). Cognitive Architecture and Instructional Design. <em>Educational Psychology Review</em>, 10(3), 251–296.
+                            <span class="text-teal-800 break-all">https://doi.org/10.1023/A:1022193728205</span>
+                            &amp; Sweller, J. (1988). Cognitive Load During Problem Solving: Effects on Learning. <em>Cognitive Science</em>, 12(2), 257–285.
+                            <span class="text-teal-800 break-all">https://doi.org/10.1207/s15516709cog1202_4</span>
+                        </li>
+                        <li>
+                            <strong>The Expertise Reversal Effect:</strong> Kalyuga, S., Ayres, P., Chandler, P., &amp; Sweller, J. (2003). The Expertise Reversal Effect. <em>Educational Psychologist</em>, 38(1), 23–31.
+                            <span class="text-teal-800 break-all">https://doi.org/10.1207/S15326985EP3801_4</span>
+                        </li>
+                        <li>
+                            <strong>Guidance Fading &amp; Self-Explanation:</strong> Renkl, A., &amp; Atkinson, R. K. (2003). Structuring the Transition From Example Study to Problem Solving in Cognitive Skill Acquisition: A Cognitive Load Perspective. <em>Educational Psychologist</em>, 38(1), 15–22.
+                            <span class="text-teal-800 break-all">https://doi.org/10.1207/S15326985EP3801_3</span>
+                        </li>
+                        <li>
+                            <strong>Senior Secondary Assessment Progression (NZQA Alignment):</strong> Biggs, J. B., &amp; Collis, K. F. (1982). <em>Evaluating the Quality of Learning: The SOLO Taxonomy (Structure of the Observed Learning Outcome)</em>. Academic Press.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <button id="btn-close-educator" type="button" class="game-btn bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-lg py-3 px-8 rounded-full border-2 border-white w-full text-center shadow-lg">Return to Journey</button>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+         * 1. GAME STATE, PERSISTENCE, TIMERS & SENIOR SECONDARY SPEECH PACING
+         * ========================================================================= */
+        const STORAGE_KEY = 'kereru_energy_infrastructure_v1';
+
+        const GameState = {
+            unlockedLevel: 1,
+            qaUnlockAll: false,        // Isolated non-persisted QA override (D-04 fix)
+            completedModules: {},      // { [levelId]: bestFirstTryScore }
+            currentLevelObj: null,
+            currentScreen: 'hub',
+            currentQuestionIndex: 0,
+            currentQuestionMissed: false,
+            moduleFirstTryCount: 0,
+            isTransitioning: false,
+            autoReadEnabled: true
+        };
+
+        let levelTransitionTimer = null;
+        let loadingFadeTimer = null;
+        let modalHideTimer = null;
+
+        function loadSavedProgress() {
+            try {
+                const raw = window.localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (typeof parsed.unlockedLevel === 'number' && parsed.unlockedLevel >= 1) {
+                    GameState.unlockedLevel = Math.min(levelsData.length, parsed.unlockedLevel);
+                }
+                if (parsed.completedModules && typeof parsed.completedModules === 'object') {
+                    GameState.completedModules = parsed.completedModules;
+                }
+                if (typeof parsed.autoReadEnabled === 'boolean') {
+                    GameState.autoReadEnabled = parsed.autoReadEnabled;
+                }
+            } catch (err) {
+                /* graceful degradation if localStorage is unavailable or corrupted */
+            }
+        }
+
+        function saveProgress() {
+            try {
+                window.localStorage.setItem(
+                    STORAGE_KEY,
+                    JSON.stringify({
+                        unlockedLevel: GameState.unlockedLevel,
+                        completedModules: GameState.completedModules,
+                        autoReadEnabled: GameState.autoReadEnabled
+                    })
+                );
+            } catch (err) {
+                /* graceful degradation */
+            }
+        }
+
+        // Rule 4: Senior Secondary Speech Pacing (Ages 15–18: Normal 1.04x / Steady 0.92x / Brisk 1.18x)
+        const SpeechPacing = {
+            modes: [
+                { rate: 1.04, pauseMs: 220, label: 'Normal', icon: '🗣️', title: 'Voice Speed: Normal 1.04x (Default for Ages 15–18)' },
+                { rate: 0.92, pauseMs: 320, label: 'Steady', icon: '🐢', title: 'Voice Speed: Steady 0.92x (Deliberate technical pace)' },
+                { rate: 1.18, pauseMs: 170, label: 'Brisk', icon: '⚡', title: 'Voice Speed: Brisk 1.18x (Rapid review pace)' }
+            ],
+            currentIndex: 0,
+            get current() { return this.modes[this.currentIndex]; },
+            cycle() {
+                this.currentIndex = (this.currentIndex + 1) % this.modes.length;
+                return this.current;
+            }
+        };
+
+        /* =========================================================================
+         * 2. DECOUPLED & HARDENED TONE.JS AUDIO ENGINE (MUSIC OFF, SFX ON BY DEFAULT)
+         * ========================================================================= */
+        const SoundManager = {
+            isMusicPlaying: false,
+            isSfxEnabled: true,
+            initialized: false,
+            bgMusic: null,
+            bgParts: [],
+            uiSynth: null,
+            fxSynth: null,
+            errorSynth: null,
+
+            init() {
+                if (this.initialized) return;
+                try {
+                    if (typeof Tone === 'undefined') return;
+
+                    this.uiSynth = new Tone.Synth({
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.008, decay: 0.07, sustain: 0, release: 0.08 }
+                    }).toDestination();
+                    this.uiSynth.volume.value = -16;
+
+                    this.fxSynth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: 'triangle' },
+                        envelope: { attack: 0.03, decay: 0.24, sustain: 0.16, release: 0.75 }
+                    }).toDestination();
+                    this.fxSynth.volume.value = -12;
+
+                    this.errorSynth = new Tone.MembraneSynth({
+                        pitchDecay: 0.04,
+                        octaves: 1.8,
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.01, decay: 0.2, sustain: 0, release: 0.16 }
+                    }).toDestination();
+                    this.errorSynth.volume.value = -13;
+
+                    this.bgMusic = new Tone.Synth({
+                        oscillator: { type: 'triangle' },
+                        envelope: { attack: 0.25, decay: 0.35, sustain: 0.18, release: 1.1 }
+                    }).toDestination();
+                    this.bgMusic.volume.value = -27;
+
+                    const melodies = [
+                        [
+                            { time: '0:0:0', note: 'D4', dur: '4n' },
+                            { time: '0:1:0', note: 'F#4', dur: '4n' },
+                            { time: '0:2:0', note: 'A4', dur: '2n' }
+                        ],
+                        [
+                            { time: '0:0:0', note: 'G4', dur: '4n' },
+                            { time: '0:1:0', note: 'B4', dur: '4n' },
+                            { time: '0:2:0', note: 'A4', dur: '2n' }
+                        ]
+                    ];
+
+                    this.bgParts = melodies.map(mel => {
+                        const part = new Tone.Part((time, value) => {
+                            try {
+                                if (this.bgMusic) {
+                                    this.bgMusic.triggerAttackRelease(value.note, value.dur, time);
+                                }
+                            } catch (e) { /* graceful degradation */ }
+                        }, mel);
+                        part.loop = true;
+                        part.loopEnd = '1m';
+                        return part;
+                    });
+
+                    Tone.Transport.loop = true;
+                    Tone.Transport.loopEnd = '8m';
+                    this.bgParts[0].start('0m').stop('4m');
+                    this.bgParts[1].start('4m').stop('8m');
+                    Tone.Transport.bpm.value = 92;
+                    this.initialized = true;
+                } catch (err) {
+                    console.warn('Tone.js init skipped:', err);
+                }
+            },
+
+            async ensureAudioReady() {
+                try {
+                    if (typeof Tone === 'undefined') return false;
+                    if (Tone.context && Tone.context.state !== 'running') {
+                        await Tone.start();
+                    }
+                    if (!this.initialized) {
+                        this.init();
+                    }
+                    return this.initialized && Tone.context && Tone.context.state === 'running';
+                } catch (err) {
+                    return false;
+                }
+            },
+
+            async playClick() {
+                if (!this.isSfxEnabled) return;
+                try {
+                    const ready = await this.ensureAudioReady();
+                    if (ready && this.uiSynth) {
+                        this.uiSynth.triggerAttackRelease('G5', '32n');
+                    }
+                } catch (err) { /* safe fallback */ }
+            },
+
+            async playSuccess() {
+                if (!this.isSfxEnabled) return;
+                try {
+                    const ready = await this.ensureAudioReady();
+                    if (ready && this.fxSynth) {
+                        const now = Tone.now();
+                        this.fxSynth.triggerAttackRelease(['D4', 'F#4', 'A4', 'D5'], '8n', now);
+                    }
+                } catch (err) { /* safe fallback */ }
+            },
+
+            async playError() {
+                if (!this.isSfxEnabled) return;
+                try {
+                    const ready = await this.ensureAudioReady();
+                    if (ready && this.errorSynth) {
+                        this.errorSynth.triggerAttackRelease('D2', '8n');
+                    }
+                } catch (err) { /* safe fallback */ }
+            },
+
+            toggleSfx() {
+                this.isSfxEnabled = !this.isSfxEnabled;
+                const btn = document.getElementById('btn-sfx');
+                if (btn) {
+                    btn.innerText = this.isSfxEnabled ? '🔔' : '🔕';
+                    btn.title = this.isSfxEnabled ? 'Interactive Sound Effects (On)' : 'Interactive Sound Effects (Muted)';
+                    btn.classList.toggle('bg-teal-700', this.isSfxEnabled);
+                    btn.classList.toggle('hover:bg-teal-600', this.isSfxEnabled);
+                    btn.classList.toggle('bg-slate-600', !this.isSfxEnabled);
+                    btn.classList.toggle('hover:bg-slate-500', !this.isSfxEnabled);
+                }
+                if (this.isSfxEnabled) this.playClick();
+            },
+
+            async toggleMusic() {
+                try {
+                    if (typeof Tone === 'undefined') return;
+                    const ready = await this.ensureAudioReady();
+                    if (!ready) return;
+
+                    const btn = document.getElementById('btn-music');
+                    if (this.isMusicPlaying) {
+                        Tone.Transport.pause();
+                        this.isMusicPlaying = false;
+                        if (btn) {
+                            btn.classList.remove('bg-emerald-700', 'hover:bg-emerald-600');
+                            btn.classList.add('bg-slate-600', 'hover:bg-slate-500');
+                            btn.title = 'Ambient Background Music (Off)';
+                        }
+                    } else {
+                        Tone.Transport.start();
+                        this.isMusicPlaying = true;
+                        if (btn) {
+                            btn.classList.remove('bg-slate-600', 'hover:bg-slate-500');
+                            btn.classList.add('bg-emerald-700', 'hover:bg-emerald-600');
+                            btn.title = 'Ambient Background Music (On — 92 BPM)';
+                        }
+                    }
+                } catch (err) {
+                    console.warn('Tone.js toggle blocked by browser policy:', err);
+                }
+            }
+        };
+
+        /* =========================================================================
+         * 3. PURE ENGLISH EQUIVALENT SINGLE-VOICE AUDIO ENGINE (RULE 4 GOLD MASTER)
+         * ========================================================================= */
+        let currentVoice = null;
+        let availableEnglishVoices = [];
+        let manualVoiceOverride = false;
+        let activeHighlightEl = null;
+        let isCurrentlySpeaking = false;
+
+        function scoreVoiceForAotearoa(voice) {
+            const lang = (voice.lang || '').replace('_', '-').toLowerCase();
+            const name = (voice.name || '').toLowerCase();
+            let score = 0;
+
+            // Regional hierarchy: en-NZ (+100) -> en-AU (+80) -> en-GB (+65) -> en-IE/en-ZA (+50) -> en-US (+30)
+            if (lang.startsWith('en-nz')) score += 100;
+            else if (lang.startsWith('en-au')) score += 80;
+            else if (lang.startsWith('en-gb')) score += 65;
+            else if (lang.startsWith('en-ie') || lang.startsWith('en-za')) score += 50;
+            else if (lang.startsWith('en-us')) score += 30;
+            else if (lang.startsWith('en')) score += 10;
+
+            const preferredFemale = [
+                'molly', 'aria', 'natasha', 'sonia', 'libby', 'karen',
+                'catherine', 'hazel', 'samantha', 'hayley', 'serena',
+                'moira', 'fiona', 'google uk english female'
+            ];
+            if (preferredFemale.some(n => name.includes(n))) score += 35;
+            if (name.includes('female') || name.includes('natural') || name.includes('neural') || name.includes('online')) score += 20;
+            if (/\bmale\b/.test(name) && !name.includes('female')) score -= 35;
+
+            return score;
+        }
+
+        function updateActiveVoiceBadge() {
+            const badge = document.getElementById('active-voice-badge');
+            if (!badge) return;
+            if (currentVoice) {
+                badge.textContent = `Active: ${currentVoice.name} (${currentVoice.lang})`;
+            } else {
+                badge.textContent = 'Active: Default Browser English Voice';
+            }
+        }
+
+        function populateVoiceSelector() {
+            const select = document.getElementById('voice-select');
+            if (!select) return;
+            select.innerHTML = '';
+
+            if (!availableEnglishVoices.length) {
+                const opt = document.createElement('option');
+                opt.value = '';
+                opt.textContent = 'Default Browser English Voice';
+                select.appendChild(opt);
+                updateActiveVoiceBadge();
+                return;
+            }
+
+            availableEnglishVoices.forEach(v => {
+                const opt = document.createElement('option');
+                opt.value = v.voiceURI;
+                opt.textContent = `${v.name} (${v.lang})`;
+                if (currentVoice && v.voiceURI === currentVoice.voiceURI) {
+                    opt.selected = true;
+                }
+                select.appendChild(opt);
+            });
+
+            updateActiveVoiceBadge();
+        }
+
+        function loadVoices() {
+            try {
+                if (!('speechSynthesis' in window)) return;
+                const allVoices = window.speechSynthesis.getVoices();
+                if (!allVoices || !allVoices.length) return;
+
+                availableEnglishVoices = allVoices
+                    .filter(v => (v.lang || '').toLowerCase().startsWith('en'))
+                    .sort((a, b) => scoreVoiceForAotearoa(b) - scoreVoiceForAotearoa(a));
+
+                if (manualVoiceOverride && currentVoice) {
+                    const match = availableEnglishVoices.find(v => v.voiceURI === currentVoice.voiceURI);
+                    if (match) currentVoice = match;
+                } else if (availableEnglishVoices.length) {
+                    currentVoice = availableEnglishVoices[0];
+                }
+
+                populateVoiceSelector();
+            } catch (err) {
+                console.warn('loadVoices skipped:', err);
+            }
+        }
+
+        try {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.onvoiceschanged = loadVoices;
+                loadVoices();
+            }
+        } catch (err) {
+            console.warn('speechSynthesis init skipped:', err);
+        }
+
+        // Rule 4: 100% Pure English Equivalent Map (including Kererū & Kāpiti — zero exceptions; sorted longest-key-first)
+        const englishSpokenMapRaw = [
+            ['Aotearoa New Zealand', 'New Zealand'],
+            ['Te Tiriti o Waitangi', 'the Treaty of Waitangi'],
+            ['Te Whanganui-a-Tara', 'Wellington'],
+            ['Tino Pai Rawa Atu', 'Outstanding work'],
+            ['Te Mana o te Wai', 'the Health of the Water principle'],
+            ['Tāmaki Makaurau', 'Auckland'],
+            ['mātauranga Māori', 'Maori traditional knowledge'],
+            ["Kererū's", "the New Zealand wood pigeon's"],
+            ['Join Kererū', 'Join the New Zealand wood pigeon'],
+            ['with Kererū', 'with the New Zealand wood pigeon'],
+            ['kaitiakitanga', 'environmental stewardship'],
+            ['manaakitanga', 'warm hospitality'],
+            ['mana whenua', 'local tribal land guardians'],
+            ['Papatūānuku', 'Earth Mother'],
+            ['Pīwakawaka', 'fantail'],
+            ['Te Tiriti', 'the Treaty of Waitangi'],
+            ['Aotearoa', 'New Zealand'],
+            ['Waitākere', 'Waitakere'],
+            ['Wairākei', 'Wairakei'],
+            ['Ōtautahi', 'Christchurch'],
+            ['Manawatū', 'Manawatu'],
+            ['Kaitiaki', 'environmental guardian'],
+            ['kaitiaki', 'environmental guardian'],
+            ['Tino pai', 'Excellent work'],
+            ['Te Papa', "New Zealand's national museum"],
+            ['Kia ora', 'Hello'],
+            ['Ka pai', 'Well done'],
+            ['Kererū', 'New Zealand wood pigeon'],
+            ['Kekeno', 'New Zealand fur seal'],
+            ['Takahē', 'Takahe bird'],
+            ['Kāpiti', 'Kapiti'],
+            ['whānau', 'extended family'],
+            ['Taupō', 'Taupo'],
+            ['Māori', 'Maori'],
+            ['Whio', 'blue duck'],
+            ['Ruru', 'morepork owl'],
+            ['Tūī', 'tui bird']
+        ];
+
+        const englishSpokenMap = [...englishSpokenMapRaw].sort((a, b) => b[0].length - a[0].length);
+
+        // Parenthetical acronym deduplication & physics/engineering formula prosody (D-02 fix)
+        const engineeringAcronymMap = [
+            [/steel-reinforced aluminium\s*\(ACSR\)/gi, 'steel-reinforced aluminium'],
+            [/high-voltage direct current\s*\(HVDC\)/gi, 'high-voltage direct current'],
+            [/photovoltaic\s*\(PV\)/gi, 'photovoltaic'],
+            [/electric vehicles?\s*\(EVs?\)/gi, 'electric vehicles'],
+            [/distributed energy resources\s*\(DERs\)/gi, 'distributed energy resources'],
+            [/light-emitting diode\s*\(LED\)/gi, 'light-emitting diode'],
+            [/Cognitive Load Theory\s*\(CLT\)/gi, 'Cognitive Load Theory'],
+            [/Water-Sensitive Urban Design\s*\(WSUD\)/gi, 'Water-Sensitive Urban Design'],
+            [/Pressure\s*=\s*Force\s*\/\s*Area/gi, 'Pressure equals Force divided by Area'],
+            [/P_loss\s*=\s*I²R/g, 'power loss equals I squared R'],
+            [/P\s*=\s*I²R/g, 'P equals I squared R'],
+            [/P\s*=\s*VI\b/g, 'P equals V I'],
+            [/F\s*=\s*ma\b/g, 'F equals m a'],
+            [/E\s*=\s*½mv²/g, 'E equals one half m v squared'],
+            [/½mv²/g, 'one half m v squared'],
+            [/τ\s*=\s*F\s*×\s*d/g, 'torque equals F times d'],
+            [/P\s*∝\s*v³/g, 'P is proportional to v cubed'],
+            [/\(v³\)/g, '(v cubed)'],
+            [/P\s*=\s*ρgh/g, 'P equals rho g h'],
+            [/\(ρgh\)/g, '(rho g h)'],
+            [/(\d+)\s*°C/g, '$1 degrees Celsius'],
+            [/(\d+)\s*km\/h/g, '$1 kilometres per hour'],
+            [/\bkm\/h\b/g, 'kilometres per hour'],
+            [/(\d+)\s*kV\b/g, '$1 kilovolts'],
+            [/(\d+)\s*Hz\b/g, '$1 hertz'],
+            [/\bkWh\b/g, 'kilowatt-hours'],
+            [/\bkW\b/g, 'kilowatts'],
+            [/\bMW\b/g, 'megawatts'],
+            [/\bkV\b/g, 'kilovolts'],
+            [/\bHVDC\b/g, 'high-voltage direct current'],
+            [/\bSCADA\b/g, 'supervisory control and data acquisition'],
+            [/\bSCATS\b/g, 'adaptive traffic signal'],
+            [/\bHVAC\b/g, 'heating, ventilation, and air conditioning'],
+            [/\bGNSS\b/g, 'satellite navigation'],
+            [/\bACSR\b/g, 'steel-reinforced aluminium'],
+            [/\bDERs\b/g, 'distributed energy resources'],
+            [/\bCBD\b/g, 'central business district'],
+            [/\bPPE\b/g, 'personal protective equipment'],
+            [/\bISO\b/g, 'I S O'],
+            [/\bLEDs\b/g, 'L E D lights'],
+            [/\bLED\b/g, 'L E D'],
+            [/\bEVs\b/g, 'electric vehicles'],
+            [/\bEV\b/g, 'electric vehicle'],
+            [/\bPV\b/g, 'photovoltaic'],
+            [/\bUV\b/g, 'ultraviolet'],
+            [/\bCO2\b/g, 'carbon dioxide'],
+            [/\bAC\b/g, 'alternating current'],
+            [/\bDC\b/g, 'direct current'],
+            [/\bI²R\b/g, 'I squared R'],
+            [/\bNZC\b/g, 'New Zealand Curriculum'],
+            [/\bNCEA\b/g, 'N C E A'],
+            [/\bNZCE\b/g, 'N Z C E'],
+            [/\bNZACE\b/g, 'N Z A C E'],
+            [/\bSOLO\b/g, 'SOLO'],
+            [/\bCLT\b/g, 'Cognitive Load Theory'],
+            [/\bQA\b/g, 'quality assurance']
+        ];
+
+        function sanitizeForSpeech(text) {
+            if (!text) return '';
+            let safeText = text.replace(/[’‘]/g, "'");
+
+            // 1. Translate 100% of Te Reo Māori kupu & phrases (longest-key-first, Unicode macron boundaries)
+            for (const [kupu, english] of englishSpokenMap) {
+                const escaped = kupu.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                safeText = safeText.replace(
+                    new RegExp(`(^|[^a-zA-ZāēīōūĀĒĪŌŪ])(${escaped})(?=[^a-zA-ZāēīōūĀĒĪŌŪ]|$)`, 'gi'),
+                    `$1${english}`
+                );
+            }
+
+            // 2. Deduplicate parenthetical acronyms & expand engineering formulas/units
+            for (const [regex, replacement] of engineeringAcronymMap) {
+                safeText = safeText.replace(regex, replacement);
+            }
+
+            // 3. Convert numeric en-dash ranges BEFORE turning em-dashes/bullets into spoken pauses (D-02 fix)
+            safeText = safeText
+                .replace(/(\d+)\s*[–—]\s*(\d+)/g, '$1 to $2')
+                .replace(/\bthe\s+the\b/gi, 'the')
+                .replace(/\b(a|A)n\s+(New Zealand|Well done|local|blue|morepork|fantail|Takahe|Maori|unique|unified|unit)\b/g, '$1 $2')
+                .replace(/\b(a|A)\s+(environmental|Earth Mother|Outstanding|Excellent|electric|ultraviolet|alternating|adaptive|urban)\b/gi, '$1n $2')
+                .replace(/\s*[—;•]\s*/g, ', ')
+                .replace(/\s+–\s+/g, ', ')
+                .replace(/(^|[^a-zA-Z])'([^']+)'(?=[^a-zA-Z]|$)/g, '$1$2')
+                .replace(/\s{2,}/g, ' ');
+
+            return safeText.trim();
+        }
+
+        let activeUtterance = null;
+        let speechTimeout = null;
+        let speechFallbackTimer = null;
+        let currentSpeechSession = 0;
+
+        function clearActiveHighlight() {
+            if (activeHighlightEl) {
+                activeHighlightEl.classList.remove('tts-active');
+                activeHighlightEl = null;
+            }
+            const box = document.getElementById('instruction-box');
+            if (box) box.classList.remove('tts-active');
+        }
+
+        function updateSpeechButtonVisual() {
+            const btn = document.getElementById('btn-speech');
+            if (!btn) return;
+            if (isCurrentlySpeaking) {
+                btn.innerText = '⏹️';
+                btn.title = 'Stop Read-Aloud';
+            } else {
+                btn.innerText = '🔊';
+                btn.title = 'Read Aloud';
+            }
+        }
+
+        function stopSpeech() {
+            currentSpeechSession++;
+            isCurrentlySpeaking = false;
+            updateSpeechButtonVisual();
+            if (speechTimeout) {
+                clearTimeout(speechTimeout);
+                speechTimeout = null;
+            }
+            if (speechFallbackTimer) {
+                clearTimeout(speechFallbackTimer);
+                speechFallbackTimer = null;
+            }
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                }
+            } catch (err) { /* graceful degradation */ }
+            clearActiveHighlight();
+            activeUtterance = null;
+        }
+
+        function speak(text, onEndCallback = null, highlightEl = null) {
+            if (!('speechSynthesis' in window)) {
+                if (typeof onEndCallback === 'function') {
+                    speechFallbackTimer = setTimeout(onEndCallback, 2400);
+                }
+                return;
+            }
+
+            stopSpeech();
+            const sessionId = currentSpeechSession;
+            const startedAt = Date.now();
+
+            speechTimeout = setTimeout(() => {
+                if (sessionId !== currentSpeechSession) return;
+                if (!currentVoice) loadVoices();
+                try {
+                    if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+                } catch (err) { /* ignore */ }
+
+                const cleanText = sanitizeForSpeech(text);
+                const rawChunks = cleanText.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [cleanText];
+                const chunks = rawChunks.map(c => c.trim()).filter(Boolean);
+                const pacing = SpeechPacing.current;
+                let callbackFired = false;
+
+                const targetEl = highlightEl || (GameState.currentScreen === 'level' ? document.getElementById('instruction-box') : null);
+
+                const finishAll = () => {
+                    if (sessionId !== currentSpeechSession) return;
+                    if (speechFallbackTimer) {
+                        clearTimeout(speechFallbackTimer);
+                        speechFallbackTimer = null;
+                    }
+                    isCurrentlySpeaking = false;
+                    updateSpeechButtonVisual();
+                    clearActiveHighlight();
+                    activeUtterance = null;
+                    if (!callbackFired && typeof onEndCallback === 'function') {
+                        callbackFired = true;
+                        onEndCallback();
+                    }
+                };
+
+                if (typeof onEndCallback === 'function') {
+                    const wordCount = cleanText.split(/\s+/).length;
+                    const msPerWord = Math.round(460 / pacing.rate);
+                    const totalPauseMs = Math.max(0, chunks.length - 1) * pacing.pauseMs;
+                    const estimatedDurationMs = Math.max(2600, wordCount * msPerWord + totalPauseMs + 1200);
+                    speechFallbackTimer = setTimeout(finishAll, estimatedDurationMs);
+                }
+
+                isCurrentlySpeaking = true;
+                updateSpeechButtonVisual();
+
+                let chunkIndex = 0;
+                const speakNextChunk = () => {
+                    if (sessionId !== currentSpeechSession) return;
+                    if (chunkIndex >= chunks.length) {
+                        finishAll();
+                        return;
+                    }
+
+                    try {
+                        const utterance = new SpeechSynthesisUtterance(chunks[chunkIndex]);
+                        activeUtterance = utterance;
+                        if (currentVoice) utterance.voice = currentVoice;
+
+                        utterance.rate = pacing.rate;
+                        utterance.pitch = 1.0;
+
+                        if (targetEl && chunkIndex === 0) {
+                            utterance.onstart = () => {
+                                if (sessionId === currentSpeechSession) {
+                                    clearActiveHighlight();
+                                    activeHighlightEl = targetEl;
+                                    targetEl.classList.add('tts-active');
+                                }
+                            };
+                        }
+
+                        utterance.onend = () => {
+                            if (sessionId !== currentSpeechSession) return;
+                            chunkIndex++;
+                            if (chunkIndex < chunks.length) {
+                                speechTimeout = setTimeout(speakNextChunk, pacing.pauseMs);
+                            } else {
+                                finishAll();
+                            }
+                        };
+
+                        utterance.onerror = () => {
+                            if (sessionId !== currentSpeechSession) return;
+                            // If TTS fails immediately on a blocked browser, give learner 2.2s to read Principle Synthesis before advancing
+                            if (typeof onEndCallback === 'function' && Date.now() - startedAt < 500) {
+                                if (speechFallbackTimer) clearTimeout(speechFallbackTimer);
+                                isCurrentlySpeaking = false;
+                                updateSpeechButtonVisual();
+                                speechFallbackTimer = setTimeout(finishAll, 2200);
+                            } else {
+                                finishAll();
+                            }
+                        };
+
+                        window.speechSynthesis.speak(utterance);
+                    } catch (err) {
+                        finishAll();
+                    }
+                };
+
+                speakNextChunk();
+            }, 45);
+        }
+
+        /* =========================================================================
+         * 4. CORE 50 CONCEPTS — AGES 15–18 (MULTI-VARIABLE CASE BRIEFS + SOLO)
+         *    - Modules 1–2: Seed / SOLO Multistructural (Achieved) — Mechanism Hints
+         *    - Modules 3–8: Sprout & Stem / SOLO Relational (Merit) — Interaction Hints
+         *    - Modules 9–10: Bloom / SOLO Extended Abstract (Excellence) — Socratic Hints
+         *    - All 3 options balanced in length and technical register (zero absurdities)
+         * ========================================================================= */
+        const levelsData = [
+            {
+                id: 1,
+                title: '1. Seed: Urban Lifeline Systems',
+                icon: '🏙️',
+                subject: 'Network Interdependence (1–5)',
+                soloLevel: 'SOLO Multistructural • Achieved',
+                characterId: 'svg-kereru',
+                questions: [
+                    {
+                        conceptId: 1,
+                        conceptTitle: 'Interdependent Urban Lifelines',
+                        instruction: 'While auditing a greenfield urban growth plan in Tāmaki Makaurau with Kererū, planners model transport, power, water, and housing together. Why must modern cities be engineered as coupled lifeline systems rather than isolated buildings?',
+                        visualHTML: '<div class="text-6xl">🏙️</div>',
+                        options: [
+                            'Because electricity, water pressure, communications, and transport corridors continuously rely on one another, so a failure in one rapidly degrades neighbouring services.',
+                            'Because council bylaws require every residential apartment block to generate and store one hundred percent of its own electricity and potable water on site.',
+                            'Because once street layouts and underground ducts are initially constructed, urban utility capacities remain static and never require staged network upgrades.'
+                        ],
+                        correctAnswer: 'Because electricity, water pressure, communications, and transport corridors continuously rely on one another, so a failure in one rapidly degrades neighbouring services.',
+                        hint: 'Examine the physical dependency chain: check what happens to water booster pumps, traffic controllers, and cell sites the instant substation power fails.',
+                        successMsg: 'Principle Synthesis: Modern cities operate as tightly coupled lifeline networks; building-level independence rarely eliminates shared dependency on bulk water, drainage, and grid stability.'
+                    },
+                    {
+                        conceptId: 2,
+                        conceptTitle: 'Public Civil Infrastructure Assets',
+                        instruction: 'A regional council in Aotearoa prepares its thirty-year asset management plan, separating commercial property from core civil infrastructure. Which asset group constitutes the shared physical infrastructure backbone that enables all community activity?',
+                        visualHTML: '<div class="text-6xl">🌉</div>',
+                        options: [
+                            'Arterial roads, bridges, reticulated potable water mains, stormwater networks, wastewater plants, and electricity distribution corridors managed for public access.',
+                            'Privately owned retail complexes, commercial office towers, and household appliance fleets that generate local retail turnover within the urban boundary.',
+                            'Exclusive above-ground civic landmarks and vertical structures, since buried pipes and road foundations are classified purely as short-term consumable supplies.'
+                        ],
+                        correctAnswer: 'Arterial roads, bridges, reticulated potable water mains, stormwater networks, wastewater plants, and electricity distribution corridors managed for public access.',
+                        hint: 'Distinguish between private commercial buildings and the long-lived shared public conduits—both above and below ground—that connect every site.',
+                        successMsg: 'Principle Synthesis: Core civil infrastructure comprises long-lived public mobility, water, waste, and energy networks whose lifecycle renewal underpins both private buildings and regional economies.'
+                    },
+                    {
+                        conceptId: 3,
+                        conceptTitle: 'Real-Time Grid Supply-Demand Balance',
+                        instruction: 'At 6:00 pm on a freezing July evening in Aotearoa, heat pumps, ovens, and street lighting surge simultaneously across cities. What physical requirement must grid operators maintain across the AC network every second during this peak?',
+                        visualHTML: '<div class="text-6xl">⚡</div>',
+                        options: [
+                            'Instantaneous electricity generation must match combined demand and line losses closely enough to hold system frequency tightly around 50 Hz.',
+                            'Substations must store the afternoon surplus as static electrical charge inside copper distribution cables until residential appliances draw it out.',
+                            'Power stations can delay ramping up turbines for several hours because household wiring buffers large reserves of compressed electrical energy.'
+                        ],
+                        correctAnswer: 'Instantaneous electricity generation must match combined demand and line losses closely enough to hold system frequency tightly around 50 Hz.',
+                        hint: 'Check the physics of an AC grid without massive battery buffers: recall what happens to turbine rotational speed and grid frequency when load exceeds generation.',
+                        successMsg: 'Principle Synthesis: Standard AC grids cannot store bulk electricity inside wires; generators must continuously match real-time load to preserve 50 Hz stability and prevent protective trips.'
+                    },
+                    {
+                        conceptId: 4,
+                        conceptTitle: 'Circuit Switching & Arc Interruption',
+                        instruction: 'When an engineer closes a lighting contactor in a school technology block or trips a high-current breaker at a substation, what fundamental physical mechanism controls electrical energy delivery through that circuit?',
+                        visualHTML: '<div class="text-6xl">💡</div>',
+                        options: [
+                            'Closing conductive contacts completes a continuous closed path for current from the source, while opening them introduces an insulating gap that halts flow.',
+                            'Closing the switch initiates a chemical reaction inside the switch housing that creates new electrical charge proportional to the connected load.',
+                            'Opening the switch reverses the polarity of the voltage source so electrical energy flows backward out of the lamps into the wall conduit.'
+                        ],
+                        correctAnswer: 'Closing conductive contacts completes a continuous closed path for current from the source, while opening them introduces an insulating gap that halts flow.',
+                        hint: 'Focus on the conservation of energy and Ohm’s law: a switch neither generates charge nor reverses voltage—it changes circuit resistance from near zero to near infinity.',
+                        successMsg: 'Principle Synthesis: Switches and circuit breakers control power purely by completing or interrupting a conductive path, with high-voltage breakers engineered to quench plasma arcs safely.'
+                    },
+                    {
+                        conceptId: 5,
+                        conceptTitle: 'Hydraulic Head & Reticulation Pressure',
+                        instruction: 'Potable water must reach third-floor science laboratories at adequate flow rate even during peak morning demand across a hilly suburb. Which engineering mechanism maintains reliable upward delivery through the reticulation network?',
+                        visualHTML: '<div class="text-6xl">🚰</div>',
+                        options: [
+                            'Elevated service reservoirs provide gravitational hydraulic head, supplemented by pressure-regulated electric booster pumps across sealed distribution mains.',
+                            'Opening upper-storey taps creates an atmospheric vacuum inside the plumbing riser that draws unpressurised groundwater straight up from valley aquifers.',
+                            'Capillary action within narrow copper service pipes lifts water upward from street mains independently of elevation differences or pump energy.'
+                        ],
+                        correctAnswer: 'Elevated service reservoirs provide gravitational hydraulic head, supplemented by pressure-regulated electric booster pumps across sealed distribution mains.',
+                        hint: 'Apply fluid pressure physics: atmospheric suction fails beyond roughly ten metres of lift, and capillary forces are negligible in standard plumbing pipes.',
+                        successMsg: 'Principle Synthesis: Positive hydraulic head from hilltop reservoirs and booster pumps drives clean water to upper storeys while overcoming friction losses throughout the pipe network.'
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: '2. Seed: Conductors, Sub-Bases & Safety',
+                icon: '👷',
+                subject: 'Materials & Protection (6–10)',
+                soloLevel: 'SOLO Multistructural • Achieved',
+                characterId: 'svg-kekeno',
+                questions: [
+                    {
+                        conceptId: 6,
+                        conceptTitle: 'Conductor Resistivity & Joule Heating',
+                        instruction: 'Distribution engineers specify copper for compact underground cables and steel-reinforced aluminium (ACSR) for overhead spans. What electrical and mechanical trade-off explains why these two metals dominate power distribution?',
+                        visualHTML: '<div class="text-6xl">🔌</div>',
+                        options: [
+                            'Both offer very low electrical resistivity to minimise I²R thermal losses, while aluminium provides lower weight per metre for long aerial spans.',
+                            'Both metals completely eliminate electrical resistance at ambient outdoor temperatures, allowing power lines to carry unlimited current without heating.',
+                            'Both metals act as natural electrical insulators on their outer surface, eliminating the need for polymer jackets or ceramic pylon insulators.'
+                        ],
+                        correctAnswer: 'Both offer very low electrical resistivity to minimise I²R thermal losses, while aluminium provides lower weight per metre for long aerial spans.',
+                        hint: 'Check the power-loss equation P = I²R alongside structural weight: compare copper’s high conductivity with aluminium’s superior conductivity-to-mass ratio.',
+                        successMsg: 'Principle Synthesis: Copper excels in space-constrained cables due to higher volumetric conductivity, while lighter aluminium conductors reduce tower loads—both minimising resistive I²R heat loss.'
+                    },
+                    {
+                        conceptId: 7,
+                        conceptTitle: 'Subsurface Utility Cover Depth',
+                        instruction: 'Standards in Aotearoa mandate burying potable water mains at specific cover depths beneath road corridors rather than running them along surface kerbs. Which combination of physical hazards does burial mitigate?',
+                        visualHTML: '<div class="text-6xl">🚿</div>',
+                        options: [
+                            'Compacted soil cover dissipates heavy vehicle wheel loads, buffers winter freeze-thaw cycles, shields polymer pipes from UV degradation, and limits accidental impact.',
+                            'Burying pressurised pipes prevents internal corrosion completely and guarantees zero leakage across a sixty-year asset lifespan without pressure monitoring.',
+                            'Subsurface trenches allow water to flow uphill solely through geothermal soil warmth, removing the need for hilltop reservoirs or pumping stations.'
+                        ],
+                        correctAnswer: 'Compacted soil cover dissipates heavy vehicle wheel loads, buffers winter freeze-thaw cycles, shields polymer pipes from UV degradation, and limits accidental impact.',
+                        hint: 'Identify the mechanical and environmental stresses acting at the street surface: heavy axle loads, sub-zero frosts, ultraviolet radiation, and vehicle collisions.',
+                        successMsg: 'Principle Synthesis: Engineered cover depth protects buried mains from traffic crushing, thermal expansion, UV embrittlement, and strikes—though utilities still require leak detection and renewal.'
+                    },
+                    {
+                        conceptId: 8,
+                        conceptTitle: 'Pavement Sub-Base Stress Distribution',
+                        instruction: 'A rural collector road built over soft silty clay is being upgraded to carry heavy logging trucks. Why must civil engineers construct a thick, compacted aggregate basecourse beneath the thin chipseal or asphalt surface?',
+                        visualHTML: '<div class="text-6xl">🛣️</div>',
+                        options: [
+                            'Layered granular courses spread concentrated tyre contact pressures laterally across a wider footprint so vertical stress stays below the clay subgrade’s bearing capacity.',
+                            'Thicker stone layers eliminate surface friction completely so heavy tyres glide across the pavement without transmitting shear forces downward.',
+                            'The thin bitumen surface carries nearly all the truck’s structural weight, while the gravel underneath exists mainly to store excess rainwater.'
+                        ],
+                        correctAnswer: 'Layered granular courses spread concentrated tyre contact pressures laterally across a wider footprint so vertical stress stays below the clay subgrade’s bearing capacity.',
+                        hint: 'Use the relationship Pressure = Force / Area: a thin seal alone cannot bridge soft clay, so stress must dissipate through depth before reaching the natural soil.',
+                        successMsg: 'Principle Synthesis: Flexible pavements rely on progressively stronger granular layers to attenuate wheel stress with depth, preventing plastic rutting and fatigue cracking in weak subgrades.'
+                    },
+                    {
+                        conceptId: 9,
+                        conceptTitle: 'Limit-State Engineering & Lifecycle Duty',
+                        instruction: 'Before certifying a new regional highway bridge in Aotearoa, chartered engineers model extreme flood scour, seismic drift, and fifty-year fatigue loads. What defines their core professional standard under modern engineering codes?',
+                        visualHTML: '<div class="text-6xl">👷</div>',
+                        options: [
+                            'Designing explicit safety margins for strength, serviceability, and environmental care across the entire asset lifecycle under foreseeable extreme events.',
+                            'Minimising initial construction expenditure exclusively, since routine visual inspection can compensate for undersized structural beams after opening.',
+                            'Sizing structural members strictly for average daily car traffic while assuming rare storms and earthquakes fall outside engineering responsibility.'
+                        ],
+                        correctAnswer: 'Designing explicit safety margins for strength, serviceability, and environmental care across the entire asset lifecycle under foreseeable extreme events.',
+                        hint: 'Consider why engineering codes factor loads upward and material strengths downward rather than designing for average everyday conditions.',
+                        successMsg: 'Principle Synthesis: Limit-state engineering embeds verified safety margins against rare peak loads and material degradation, prioritising public safety and whole-of-life resilience over lowest upfront cost.'
+                    },
+                    {
+                        conceptId: 10,
+                        conceptTitle: 'Step Potential & Energised Ground Faults',
+                        instruction: 'During severe gales, an 11 kV distribution conductor snaps onto wet asphalt near a school entrance without visibly sparking. Why do electrical safety protocols forbid approaching or attempting to lift it with dry timber?',
+                        visualHTML: '<div class="text-6xl">⚠️</div>',
+                        options: [
+                            'Current radiating into wet ground creates hazardous voltage gradients (step potential) across the surface, and surface moisture on timber can conduct lethal fault current.',
+                            'Downed high-voltage lines always stay energised only while visible blue sparks appear, meaning silent cables pose a risk solely if touched with bare metal.',
+                            'Automatic substation reclosers permanently lock out the instant any wire hits soil, making the main hazard mechanical recoil rather than electric shock.'
+                        ],
+                        correctAnswer: 'Current radiating into wet ground creates hazardous voltage gradients (step potential) across the surface, and surface moisture on timber can conduct lethal fault current.',
+                        hint: 'Check two electrical realities: wet ground carries a steep voltage drop between your feet, and auto-reclosers may re-energise a downed line without warning.',
+                        successMsg: 'Principle Synthesis: High-voltage ground faults create lethal step potentials across damp earth and can automatically re-energise via reclosers—requiring wide exclusion zones and utility isolation.'
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: '3. Sprout: Water & National Grid Physics',
+                icon: '💧',
+                subject: 'Catchments to HVDC (11–15)',
+                soloLevel: 'SOLO Relational • Merit',
+                characterId: 'svg-kiwi',
+                questions: [
+                    {
+                        conceptId: 11,
+                        conceptTitle: 'Catchment Reservoir Buffering & Flows',
+                        instruction: 'An urban water authority balances rising summer demand against climate-driven droughts and minimum ecological river flows below its Waitākere dams. How does multi-reservoir catchment management reconcile these competing constraints?',
+                        visualHTML: '<div class="text-6xl">🏞️</div>',
+                        options: [
+                            'By impounding surplus winter runoff to decouple seasonal supply from demand, while scheduling controlled environmental releases and demand restrictions during dry spells.',
+                            'By draining reservoirs completely every spring so summer evaporation losses are eliminated and downstream river levels depend solely on coastal tides.',
+                            'By pumping untreated estuarine saltwater directly into hillside reservoirs whenever winter rainfall drops below twenty-year historical averages.'
+                        ],
+                        correctAnswer: 'By impounding surplus winter runoff to decouple seasonal supply from demand, while scheduling controlled environmental releases and demand restrictions during dry spells.',
+                        hint: 'Look at the interaction between temporal rainfall variability, storage volume, and downstream ecosystem thresholds rather than treating water supply in isolation.',
+                        successMsg: 'Principle Synthesis: Reservoirs act as hydrological buffers across seasons, but sustainable operation requires balancing stored urban security with minimum ecological river flows and demand management.'
+                    },
+                    {
+                        conceptId: 12,
+                        conceptTitle: 'Multi-Barrier Potable Water Treatment',
+                        instruction: 'Upland river water entering a treatment plant looks visually clear after a storm subsides, yet engineers still run coagulation, rapid sand filtration, UV irradiation, and residual chlorination. Why is a multi-barrier process essential?',
+                        visualHTML: '<div class="text-6xl">🧼</div>',
+                        options: [
+                            'Different pathogens resist different barriers—filtration and UV neutralise chlorine-tolerant protozoa like Cryptosporidium, while chlorine maintains disinfection throughout buried pipes.',
+                            'Clear river water contains dissolved oxygen that corrodes household taps unless chemical coagulation removes all atmospheric gases before distribution.',
+                            'A single fine mesh screen catches every virus and bacterium, so UV light and chlorine are added solely to adjust water hardness for appliances.'
+                        ],
+                        correctAnswer: 'Different pathogens resist different barriers—filtration and UV neutralise chlorine-tolerant protozoa like Cryptosporidium, while chlorine maintains disinfection throughout buried pipes.',
+                        hint: 'Consider both pathogen diversity (protozoa vs. bacteria) and what happens after water leaves the plant during kilometres of travel through distribution mains.',
+                        successMsg: 'Principle Synthesis: Multi-barrier treatment provides defence in depth: turbidity removal enables effective UV inactivation of hardy protozoa, while a chlorine residual guards against recontamination in mains.'
+                    },
+                    {
+                        conceptId: 13,
+                        conceptTitle: 'Biological Wastewater Nutrient Removal',
+                        instruction: 'A coastal city upgrades its wastewater treatment plant beyond primary screening to add biological aeration and nitrogen-phosphorus removal before discharge. What environmental failure mode does advanced biological treatment prevent?',
+                        visualHTML: '<div class="text-6xl">🌀</div>',
+                        options: [
+                            'Excess organic load and dissolved nutrients triggering algal blooms and oxygen depletion (eutrophication) that suffocate estuarine and coastal aquatic ecosystems.',
+                            'Warm treated effluent raising ocean salinity levels rapidly enough to prevent commercial cargo vessels from navigating shallow harbour channels.',
+                            'Suspended soap bubbles physically blocking coastal tides from entering harbour mouths during winter king-tide surges.'
+                        ],
+                        correctAnswer: 'Excess organic load and dissolved nutrients triggering algal blooms and oxygen depletion (eutrophication) that suffocate estuarine and coastal aquatic ecosystems.',
+                        hint: 'Trace the biochemical consequence of releasing high nitrogen, phosphorus, and organic carbon into slow-flushing estuaries or rivers.',
+                        successMsg: 'Principle Synthesis: Secondary and tertiary treatment harnesses aerobic microbes to consume organic matter and strip excess nutrients, preventing eutrophication and hypoxia in receiving waters.'
+                    },
+                    {
+                        conceptId: 14,
+                        conceptTitle: 'Electromechanical Turbine-Generator Physics',
+                        instruction: 'Whether powered by Waitaki hydro head, Wairākei geothermal steam, or Manawatū wind, most utility-scale stations share one electromechanical core. What sequence of energy transformations governs power output in these stations?',
+                        visualHTML: '<div class="text-6xl">🏭</div>',
+                        options: [
+                            'Fluid potential, thermal, or kinetic energy exerts torque on turbine blades, rotating a magnetic rotor inside stator coils to induce AC voltage via Faraday’s law.',
+                            'High-pressure water or steam heats stationary copper bars directly until thermal expansion pushes electrons straight onto high-voltage transmission lines.',
+                            'Spinning turbine blades generate static friction against air molecules, storing DC charge inside concrete foundation blocks before grid dispatch.'
+                        ],
+                        correctAnswer: 'Fluid potential, thermal, or kinetic energy exerts torque on turbine blades, rotating a magnetic rotor inside stator coils to induce AC voltage via Faraday’s law.',
+                        hint: 'Connect fluid mechanics to electromagnetism: check how changing magnetic flux through copper stator windings produces alternating current.',
+                        successMsg: 'Principle Synthesis: Utility turbines convert fluid energy into shaft torque that spins a generator rotor, where time-varying magnetic flux induces AC electrical power for the synchronous grid.'
+                    },
+                    {
+                        conceptId: 15,
+                        conceptTitle: 'Bidirectional HVDC Cook Strait Link',
+                        instruction: 'During a dry South Island autumn, southern hydro lake storage drops while wind generation surges across Taranaki and Manawatū. How does Transpower’s bidirectional HVDC Cook Strait link protect supply security across Aotearoa?',
+                        visualHTML: '<div class="text-6xl">🕸️</div>',
+                        options: [
+                            'By reversing power flow southward during surplus North Island wind periods, conserving depleted hydro storage while balancing real-time generation and load across both islands.',
+                            'By storing excess North Island wind energy directly inside the undersea HVDC cables as electrostatic charge until South Island winter inflows recover.',
+                            'By isolating the South Island AC grid completely during dry spells so North Island frequency fluctuations cannot propagate across the Cook Strait interconnector.'
+                        ],
+                        correctAnswer: 'By reversing power flow southward during surplus North Island wind periods, conserving depleted hydro storage while balancing real-time generation and load across both islands.',
+                        hint: 'Check whether transmission cables actually store bulk energy, and consider what bidirectional transfer unlocks when one island holds wind surplus while the other conserves water.',
+                        successMsg: 'Principle Synthesis: Bidirectional HVDC interconnection turns Aotearoa’s geography into a virtual battery—North Island wind flows south to preserve hydro lakes for winter peaks, whereas cable capacitance cannot store grid-scale energy.'
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: '4. Sprout: Transmission, Materials & Spans',
+                icon: '🗼',
+                subject: 'Structural & Grid Mechanics (16–20)',
+                soloLevel: 'SOLO Relational • Merit',
+                characterId: 'svg-huntaway',
+                questions: [
+                    {
+                        conceptId: 16,
+                        conceptTitle: 'High-Voltage Step-Up & Air Clearance',
+                        instruction: 'Transpower steps electricity up to 220 kV on tall steel pylons to move power hundreds of kilometres from southern dams to northern cities. Why do engineers accept the cost of tall clearances and transformers to transmit at ultra-high voltage?',
+                        visualHTML: '<div class="text-6xl">🗼</div>',
+                        options: [
+                            'For a given power transfer (P = VI), raising voltage drastically reduces current and cuts resistive line losses (I²R), while tall towers preserve safe dielectric air gaps.',
+                            'Higher voltage increases electron drift speed to the speed of light, ensuring households receive power several seconds sooner after switching on appliances.',
+                            'Stepping up voltage increases current flow through the cables, warming the steel pylons enough to stop ice buildup across alpine passes.'
+                        ],
+                        correctAnswer: 'For a given power transfer (P = VI), raising voltage drastically reduces current and cuts resistive line losses (I²R), while tall towers preserve safe dielectric air gaps.',
+                        hint: 'Combine P = VI with P_loss = I²R: notice how halving current quarters resistive heating, while higher voltage demands wider air insulation clearances.',
+                        successMsg: 'Principle Synthesis: High-voltage transmission slashes current for equal power delivery, reducing I²R losses quadratically—making tall dielectric air clearances and step-up/step-down substations economically essential.'
+                    },
+                    {
+                        conceptId: 17,
+                        conceptTitle: 'Portland Cement Hydration & Curing',
+                        instruction: 'On a windy, hot summer afternoon in Canterbury, engineers spray mist and lay curing blankets over a freshly poured bridge deck. Why does premature surface drying severely weaken concrete even though it feels hard sooner?',
+                        visualHTML: '<div class="text-6xl">🧱</div>',
+                        options: [
+                            'Concrete gains strength through hydration—a chemical reaction requiring liquid water—so rapid evaporation halts crystal bonding and causes plastic shrinkage cracking.',
+                            'Concrete hardens purely by drying out like clay bricks, so blankets are used only to hide wet cement from passing motorists during peak hours.',
+                            'Sunlight dissolves steel reinforcing bars inside wet concrete unless shaded blankets keep the deck below five degrees Celsius for twenty-eight days.'
+                        ],
+                        correctAnswer: 'Concrete gains strength through hydration—a chemical reaction requiring liquid water—so rapid evaporation halts crystal bonding and causes plastic shrinkage cracking.',
+                        hint: 'Distinguish evaporation from chemical hydration: ask what happens to the cement-water reaction if wind strips moisture out of the surface pore network too early.',
+                        successMsg: 'Principle Synthesis: Cement hardens via exothermic hydration that builds interlocking silicate crystals; retaining moisture during early curing maximises compressive strength and prevents shrinkage cracks.'
+                    },
+                    {
+                        conceptId: 18,
+                        conceptTitle: 'Viscoelastic Asphalt vs. Rigid Concrete',
+                        instruction: 'Transport agencies weigh hot-mix asphalt against rigid concrete slabs for an urban motorway upgrade with heavy bus lanes and tight overnight maintenance windows. What trade-off makes asphalt preferable for most highway resurfacing?',
+                        visualHTML: '<div class="text-6xl">🛣️</div>',
+                        options: [
+                            'Asphalt’s viscoelastic bitumen matrix offers quieter tyre contact, strong skid texture, and rapid overnight reopening, though heavy slow braking can cause rutting over time.',
+                            'Asphalt remains completely rigid across all summer temperatures and never requires resurfacing, whereas concrete slabs soften rapidly in direct sunlight.',
+                            'Asphalt carries structural axle loads independently of the gravel base underneath, allowing engineers to lay thin layers directly over uncompacted topsoil.'
+                        ],
+                        correctAnswer: 'Asphalt’s viscoelastic bitumen matrix offers quieter tyre contact, strong skid texture, and rapid overnight reopening, though heavy slow braking can cause rutting over time.',
+                        hint: 'Weigh construction downtime, acoustic comfort, and temperature-dependent bitumen behaviour against concrete’s long cure time and high rigidity.',
+                        successMsg: 'Principle Synthesis: Asphalt trades slightly higher long-term rutting susceptibility for lower road noise, high grip, and rapid cooling that lets overnight crews reopen busy motorway lanes by morning.'
+                    },
+                    {
+                        conceptId: 19,
+                        conceptTitle: 'Composite Steel-Reinforced Concrete',
+                        instruction: 'When a simply supported concrete bridge beam spans a valley, heavy vehicles bend it slightly downward—compressing its top fibres while stretching its bottom face. Why do structural engineers concentrate deformed steel rebar near the bottom zone?',
+                        visualHTML: '<div class="text-6xl">🏢</div>',
+                        options: [
+                            'Plain concrete is strong in compression but brittle in tension, so bonded steel bars carry tensile stretching forces and provide ductile warning before failure.',
+                            'Concrete is weak when compressed from above, so steel bars are placed near the bottom mainly to increase dead weight and stop wind uplift.',
+                            'Steel expands at twice the thermal rate of concrete, creating internal gaps that let rainwater drain through the centre of structural girders.'
+                        ],
+                        correctAnswer: 'Plain concrete is strong in compression but brittle in tension, so bonded steel bars carry tensile stretching forces and provide ductile warning before failure.',
+                        hint: 'Map the bending stress profile across a loaded beam: identify which face experiences compression and which face experiences tension that would snap unreinforced stone.',
+                        successMsg: 'Principle Synthesis: Reinforced concrete pairs concrete’s compressive economy with steel’s tensile strength and ductility—backed by nearly matching thermal expansion coefficients so both materials stay bonded.'
+                    },
+                    {
+                        conceptId: 20,
+                        conceptTitle: 'Continuous Load Paths & Bridge Mechanics',
+                        instruction: 'A 50-tonne freight combination crosses a long-span truss bridge during crosswinds. Regardless of whether the span uses an arch, truss, or cable-stayed geometry, what structural principle determines whether the bridge remains stable?',
+                        visualHTML: '<div class="text-6xl">🌉</div>',
+                        options: [
+                            'Every gravity, braking, and wind force must follow an unbroken load path through tension and compression members down into deep foundations or bedrock.',
+                            'Bridge cables and steel trusses neutralise downward vehicle weight internally so total vertical force reaching the abutments drops close to zero.',
+                            'Rigidly welding every deck joint eliminates thermal expansion, preventing seasonal temperature swings from inducing horizontal stresses in the piers.'
+                        ],
+                        correctAnswer: 'Every gravity, braking, and wind force must follow an unbroken load path through tension and compression members down into deep foundations or bedrock.',
+                        hint: 'Apply Newton’s laws of static equilibrium: weight never disappears inside a structure, and rigid spans also expand when heated.',
+                        successMsg: 'Principle Synthesis: Bridge geometries differ in how they partition tension and compression, but all must maintain continuous equilibrium load paths to ground while accommodating thermal expansion via bearings and joints.'
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: '5. Sprout: Corridor & Intermodal Mobility',
+                icon: '🚦',
+                subject: 'Transport Systems (21–25)',
+                soloLevel: 'SOLO Relational • Merit',
+                characterId: 'svg-kea',
+                questions: [
+                    {
+                        conceptId: 21,
+                        conceptTitle: 'Alpine Tunnelling & Lifecycle Economics',
+                        instruction: 'Engineers comparing an exposed alpine pass road against a bored tunnel face high upfront excavation costs alongside ventilation and fire-safety systems. Under what operational conditions does tunnelling outperform a surface pass over fifty years?',
+                        visualHTML: '<div class="text-6xl">⛰️</div>',
+                        options: [
+                            'When eliminating steep climbing grades, snow closures, and landslide outages saves enough freight fuel, travel time, and maintenance to outweigh capital and ventilation costs.',
+                            'Whenever mountain geology consists of fractured fault rock, because broken rock requires less structural concrete lining and zero groundwater drainage.',
+                            'Because bored tunnels never require mechanical air extraction once vehicles switch partially from petrol engines to hybrid powertrains.'
+                        ],
+                        correctAnswer: 'When eliminating steep climbing grades, snow closures, and landslide outages saves enough freight fuel, travel time, and maintenance to outweigh capital and ventilation costs.',
+                        hint: 'Evaluate the whole-of-life trade-off between capital excavation/ventilation costs versus avoided weather closures, rockfall risk, and steep-grade energy losses.',
+                        successMsg: 'Principle Synthesis: Tunnels demand intensive geotechnical support and ventilation, yet deliver compelling lifecycle value where steep alpine grades and severe weather closures cripple corridor reliability.'
+                    },
+                    {
+                        conceptId: 22,
+                        conceptTitle: 'Adaptive Traffic Signal Optimisation',
+                        instruction: 'Major Aotearoa cities run adaptive signal networks (such as SCATS) linked to inductive road loops rather than fixed-time traffic lights. How does real-time phase adjustment reduce both congestion and urban air pollution?',
+                        visualHTML: '<div class="text-6xl">🚦</div>',
+                        options: [
+                            'By dynamically reallocating green time to measured queue lengths and coordinating corridors, cutting wasted idling, stop-start fuel spikes, and upstream spillback.',
+                            'By increasing maximum speed limits automatically during rainstorms so vehicle platoons clear busy intersections before queues can form.',
+                            'By eliminating pedestrian crossing phases entirely during weekday commuter peaks so arterial traffic never stops at red signals.'
+                        ],
+                        correctAnswer: 'By dynamically reallocating green time to measured queue lengths and coordinating corridors, cutting wasted idling, stop-start fuel spikes, and upstream spillback.',
+                        hint: 'Compare fixed-timer green phases wasted on empty side streets with dynamic sensor feedback that prevents queues from blocking adjacent intersections.',
+                        successMsg: 'Principle Synthesis: Adaptive signal control responds to live demand variability, minimising stop-start acceleration losses and preventing intersection gridlock while preserving protected pedestrian phases.'
+                    },
+                    {
+                        conceptId: 23,
+                        conceptTitle: 'Safe System Street Design & Kinetic Energy',
+                        instruction: 'Under Aotearoa’s Safe System approach, urban engineers pair lowered 30 km/h town-centre limits with kerb-separated cycleways and raised crossings. What biomechanical physics justifies physical separation and speed management together?',
+                        visualHTML: '<div class="text-6xl">🚶</div>',
+                        options: [
+                            'Because crash kinetic energy scales with the square of velocity (½mv²), lowering speeds and physically separating vulnerable users keeps human impact forces survivable.',
+                            'Because painted lane markings alone deflect errant vehicles away from cyclists with the same reliability as raised concrete kerbs.',
+                            'Because reducing vehicle speed from 50 km/h to 30 km/h leaves stopping distance unchanged and only reduces engine tyre noise.'
+                        ],
+                        correctAnswer: 'Because crash kinetic energy scales with the square of velocity (½mv²), lowering speeds and physically separating vulnerable users keeps human impact forces survivable.',
+                        hint: 'Apply the kinetic energy formula E = ½mv²: calculate how dramatically impact energy and pedestrian fatality probability jump between 30 km/h and 50 km/h.',
+                        successMsg: 'Principle Synthesis: Human tolerance to kinetic impact drops sharply above 30 km/h; Safe System geometry designs for human error through speed-calming and physical separation rather than expecting flawless behaviour.'
+                    },
+                    {
+                        conceptId: 24,
+                        conceptTitle: 'Rail Rolling Mechanics & Freight Efficiency',
+                        instruction: 'Moving bulk dairy, timber, and containers between regional hubs by rail consumes roughly one-third to one-quarter the energy per tonne-kilometre of highway trucking. Which physical mechanism accounts for rail’s energy advantage?',
+                        visualHTML: '<div class="text-6xl">🚆</div>',
+                        options: [
+                            'Minimal elastic deformation where rigid steel wheels contact smooth steel rails produces far lower rolling resistance than flexing rubber tyres on asphalt, aided by drafting.',
+                            'Locomotives generate zero aerodynamic drag above 60 km/h because freight wagons deflect all oncoming air smoothly over the train roof.',
+                            'Steel railway gradients across Aotearoa are engineered without upward climbs, allowing freight consists to coast passively between ports.'
+                        ],
+                        correctAnswer: 'Minimal elastic deformation where rigid steel wheels contact smooth steel rails produces far lower rolling resistance than flexing rubber tyres on asphalt, aided by drafting.',
+                        hint: 'Compare hysteresis energy lost flexing soft rubber tyres at every rotation against the tiny, rigid steel-on-steel contact patch of a rail wheel.',
+                        successMsg: 'Principle Synthesis: Low steel-on-steel rolling resistance combined with long aerodynamic train consists makes rail exceptionally energy-efficient for heavy point-to-point freight, despite less door-to-door flexibility than trucks.'
+                    },
+                    {
+                        conceptId: 25,
+                        conceptTitle: 'Intermodal Containerisation & Port Logistics',
+                        instruction: 'As an island trading economy, over 99% of Aotearoa’s freight tonnage moves by sea. Why did standardised ISO shipping containers with corner twist-locks revolutionise port infrastructure and global supply-chain costs?',
+                        visualHTML: '<div class="text-6xl">🚢</div>',
+                        options: [
+                            'Unified dimensions and locking fittings allow mechanised gantry cranes to transfer sealed cargo rapidly between ships, rail wagons, and trucks without manual repacking.',
+                            'Standardised steel boxes reduce cargo mass during crane lifts by balancing internal buoyancy against harbour wind gusts.',
+                            'Containerisation eliminates the need for rail sidings or customs inspection yards near wharves because vessels deliver boxes directly to retail stores.'
+                        ],
+                        correctAnswer: 'Unified dimensions and locking fittings allow mechanised gantry cranes to transfer sealed cargo rapidly between ships, rail wagons, and trucks without manual repacking.',
+                        hint: 'Focus on the interface friction between transport modes: consider how long ships once sat idle at wharves when loose crates were unloaded one by one.',
+                        successMsg: 'Principle Synthesis: Standardised intermodal interfaces slash ship turnaround time, handling damage, and labour bottlenecks—linking ocean shipping seamlessly with inland rail and road corridors.'
+                    }
+                ]
+            },
+            {
+                id: 6,
+                title: '6. Sprout: Heavy Plant, Drains & Lifecycle',
+                icon: '🚜',
+                subject: 'Operations & Asset Economics (26–30)',
+                soloLevel: 'SOLO Relational • Merit',
+                characterId: 'svg-whio',
+                questions: [
+                    {
+                        conceptId: 26,
+                        conceptTitle: 'Runway Bearing Strength & Field Length',
+                        instruction: 'Upgrading a regional airport for long-haul wide-body jets requires both extending runway length past three kilometres and deepening the concrete-asphalt pavement structure. What twin physical demands govern these upgrades?',
+                        visualHTML: '<div class="text-6xl">✈️</div>',
+                        options: [
+                            'Sufficient distance to reach lift-off velocity or safely abort takeoff (balanced field length), plus extreme pavement bearing strength for repeated 300-tonne touchdown impacts.',
+                            'Curving the runway centreline gently downward toward prevailing crosswinds so aircraft wings generate lift without accelerating past highway speeds.',
+                            'Using porous unbound gravel along the touchdown zone so landing tyres sink slightly to shorten braking distances in heavy rain.'
+                        ],
+                        correctAnswer: 'Sufficient distance to reach lift-off velocity or safely abort takeoff (balanced field length), plus extreme pavement bearing strength for repeated 300-tonne touchdown impacts.',
+                        hint: 'Pair takeoff/abort kinematics (acceleration and stopping distance at high mass) with the concentrated landing-gear loads repeated thousands of times.',
+                        successMsg: 'Principle Synthesis: International runways must satisfy strict aerodynamic accelerate-stop lengths while resisting immense cyclic wheel stresses and hydroplaning via grooved, high-modulus pavements.'
+                    },
+                    {
+                        conceptId: 27,
+                        conceptTitle: 'Hydraulic Multiplication & Crane Stability',
+                        instruction: 'A tower crane positions a 12-tonne precast bridge girder 40 metres from its mast using compact hydraulic actuators and heavy concrete blocks at the rear jib. What two mechanical principles keep this lift safe and controlled?',
+                        visualHTML: '<div class="text-6xl">🏗️</div>',
+                        options: [
+                            'Pascal’s principle in hydraulic cylinders and pulley reeving multiply operator force, while rear counterweights generate an opposing torque to limit net overturning moment.',
+                            'Rear counterweights reduce the vertical gravitational weight of the girder itself so the central steel mast experiences zero compressive load.',
+                            'Hydraulic fluid compresses rapidly under heavy load, acting like an air spring that lifts precast beams without drawing power from the hoist motor.'
+                        ],
+                        correctAnswer: 'Pascal’s principle in hydraulic cylinders and pulley reeving multiply operator force, while rear counterweights generate an opposing torque to limit net overturning moment.',
+                        hint: 'Separate force multiplication (incompressible fluid pressure + pulleys) from rotational equilibrium (balancing clockwise and anticlockwise moments τ = F × d).',
+                        successMsg: 'Principle Synthesis: Nearly incompressible hydraulic fluid transmits high force smoothly, while counterweights balance the suspended load’s overturning torque around the crane mast to prevent structural collapse.'
+                    },
+                    {
+                        conceptId: 28,
+                        conceptTitle: 'Water-Sensitive Urban Design & Te Mana o te Wai',
+                        instruction: 'Guided by Te Mana o te Wai, a council redesigns an urban catchment with planted bioretention rain gardens ahead of stormwater pipes. Why do piped kerb drains alone degrade urban streams even when they prevent street flooding?',
+                        visualHTML: '<div class="text-6xl">🌧️</div>',
+                        options: [
+                            'Impervious roads rapidly flush tyre zinc, hydrocarbons, and sediment straight into streams in erosive flash surges, whereas rain gardens detain flow and filter pollutants.',
+                            'Standard kerb drains route roof runoff into drinking-water reservoirs where tree leaves raise water pressure beyond safe household pipe limits.',
+                            'Rain gardens evaporate one hundred percent of winter storm rainfall instantaneously so downstream streams never receive any freshwater inflows.'
+                        ],
+                        correctAnswer: 'Impervious roads rapidly flush tyre zinc, hydrocarbons, and sediment straight into streams in erosive flash surges, whereas rain gardens detain flow and filter pollutants.',
+                        hint: 'Evaluate both water quality (heavy metals and oil from tyres/brakes) and hydrograph timing (sharp, scouring peak flows from impervious tarmac).',
+                        successMsg: 'Principle Synthesis: Traditional pipes transfer flood peaks and road contaminants directly into waterways; Water-Sensitive Urban Design attenuates peak discharge and bio-filters pollutants to uphold Te Mana o te Wai.'
+                    },
+                    {
+                        conceptId: 29,
+                        conceptTitle: 'Circular Resource Recovery & Methane Control',
+                        instruction: 'Municipalities across Aotearoa are rolling out separate kerbside food-organics bins alongside recycling to cut landfill tonnage. Beyond saving physical landfill space, what critical climate and energy problem does organic diversion solve?',
+                        visualHTML: '<div class="text-6xl">🚛</div>',
+                        options: [
+                            'Buried food waste decomposes anaerobically into potent methane gas, whereas separate composting or anaerobic digestion recovers nutrients, biogas, and embodied material energy.',
+                            'Separating organic waste causes buried plastics and glass inside existing landfills to biodegrade into fertile topsoil within several months.',
+                            'Diverting food scraps eliminates all transport emissions from collection trucks because organic bins never require scheduled kerbside pickup.'
+                        ],
+                        correctAnswer: 'Buried food waste decomposes anaerobically into potent methane gas, whereas separate composting or anaerobic digestion recovers nutrients, biogas, and embodied material energy.',
+                        hint: 'Compare aerobic composting with oxygen-starved (anaerobic) decay deep inside compacted landfill cells, focusing on greenhouse gas potency.',
+                        successMsg: 'Principle Synthesis: Diverting organics prevents high-warming-potential landfill methane while enabling circular nutrient recovery or controlled biogas capture—complementing recycling that preserves industrial embodied energy.'
+                    },
+                    {
+                        conceptId: 30,
+                        conceptTitle: 'Preventive vs. Reactive Asset Economics',
+                        instruction: 'An asset manager allocates budget to seal minor hairline cracks on a sound highway rather than deferring maintenance until severe potholes form. What physical and financial feedback loop justifies early preventive intervention?',
+                        visualHTML: '<div class="text-6xl">🛠️</div>',
+                        options: [
+                            'Once water infiltrates surface cracks, cyclic truck loads pump moisture through the gravel basecourse—triggering exponential structural collapse that costs far more to rebuild.',
+                            'Surface sealing permanently triples the asphalt’s load rating so heavy freight trucks can exceed bridge weight limits without accelerating wear.',
+                            'Deferring maintenance until complete pavement failure lowers total ten-year public costs by eliminating inspection crews and sealing materials.'
+                        ],
+                        correctAnswer: 'Once water infiltrates surface cracks, cyclic truck loads pump moisture through the gravel basecourse—triggering exponential structural collapse that costs far more to rebuild.',
+                        hint: 'Trace the failure acceleration curve when rainwater enters a load-bearing granular base under repeated heavy tyre pressure.',
+                        successMsg: 'Principle Synthesis: Moisture ingress turns minor surface cracking into rapid basecourse failure; preventive sealing intercepts the deterioration curve early, extending asset life at a fraction of full-depth rehabilitation cost.'
+                    }
+                ]
+            },
+            {
+                id: 7,
+                title: '7. Stem: Fibre Comms & Renewables',
+                icon: '☀️',
+                subject: 'Optics & Clean Generation (31–35)',
+                soloLevel: 'SOLO Relational • Merit',
+                characterId: 'svg-tui',
+                questions: [
+                    {
+                        conceptId: 31,
+                        conceptTitle: 'Total Internal Reflection in Optical Fibre',
+                        instruction: 'Aotearoa’s Ultra-Fast Broadband backbone replaced legacy copper telephone lines with hair-thin glass optical fibres. What physical property allows single-mode fibre to carry gigabits per second over tens of kilometres with minimal boosters?',
+                        visualHTML: '<div class="text-6xl">💻</div>',
+                        options: [
+                            'Total internal reflection traps modulated laser pulses inside an ultra-pure silica core, yielding vastly higher bandwidth, lower attenuation, and immunity to electromagnetic interference.',
+                            'Hollow glass fibres channel pressurised radio waves through a vacuum, preventing signal delay by exceeding the speed of light in free space.',
+                            'Glass strands carry high-amperage DC electricity alongside internet packets so rural homes no longer require separate distribution power lines.'
+                        ],
+                        correctAnswer: 'Total internal reflection traps modulated laser pulses inside an ultra-pure silica core, yielding vastly higher bandwidth, lower attenuation, and immunity to electromagnetic interference.',
+                        hint: 'Compare optical waveguiding in refractive-index-layered glass against electrical resistance, capacitance, and noise pickup in metallic copper pairs.',
+                        successMsg: 'Principle Synthesis: Refractive-index cladding confines laser light via total internal reflection, enabling extreme data capacity and low signal loss over long spans without copper’s electromagnetic interference.'
+                    },
+                    {
+                        conceptId: 32,
+                        conceptTitle: 'Cellular Frequency Reuse & Fibre Backhaul',
+                        instruction: 'While travelling by train between Wellington and Kāpiti, a commuter’s video call stays uninterrupted across dozens of kilometres. How do cellular radio networks sustain continuous mobile bandwidth for thousands of simultaneous users?',
+                        visualHTML: '<div class="text-6xl">📡</div>',
+                        options: [
+                            'Dividing terrain into overlapping cells lets towers reuse limited radio frequencies across non-adjacent zones, handing calls seamlessly into a terrestrial fibre-optic backhaul.',
+                            'One high-power national radio mast broadcasts unique microwave beams directly to every handset in Aotearoa without relying on any buried cable network.',
+                            'Mobile phones bounce acoustic sound waves off the ionosphere directly to the recipient’s handset whenever line-of-sight to a tower is blocked.'
+                        ],
+                        correctAnswer: 'Dividing terrain into overlapping cells lets towers reuse limited radio frequencies across non-adjacent zones, handing calls seamlessly into a terrestrial fibre-optic backhaul.',
+                        hint: 'Consider why radio spectrum is finite and why every "wireless" cell tower still sits on top of a high-capacity wired connection.',
+                        successMsg: 'Principle Synthesis: Cellular architecture multiplies scarce spectrum through spatial frequency reuse and automated handover, using wireless radio only for the final link into the high-capacity fibre backbone.'
+                    },
+                    {
+                        conceptId: 33,
+                        conceptTitle: 'Dry-Year Firming in Renewable Grids',
+                        instruction: 'Aotearoa already generates over 80% renewable electricity, yet pushing toward 95–100% renewables presents a steep "dry-year" challenge during calm, low-inflow winters. What portfolio strategy solves intermittency while cutting emissions?',
+                        visualHTML: '<div class="text-6xl">🌱</div>',
+                        options: [
+                            'Combining geographically diverse wind, solar, and baseload geothermal with grid-scale batteries, flexible industrial demand response, and long-duration seasonal firming reserves.',
+                            'Relying exclusively on solar farms without storage, because winter afternoon sunlight peaks at the exact same hour as winter evening residential heating.',
+                            'Replacing all hydroelectric lakes with small standalone diesel generators at every suburb to avoid transmitting renewable power between regions.'
+                        ],
+                        correctAnswer: 'Combining geographically diverse wind, solar, and baseload geothermal with grid-scale batteries, flexible industrial demand response, and long-duration seasonal firming reserves.',
+                        hint: 'Contrast short-term hourly fluctuations (batteries/wind-solar complementarity) with multi-week winter hydro droughts when seasonal firming is required.',
+                        successMsg: 'Principle Synthesis: High-renewable grids succeed through diversity and flexibility—pairing complementary renewable profiles and fast batteries with demand flexibility and low-carbon seasonal firming for dry winters.'
+                    },
+                    {
+                        conceptId: 34,
+                        conceptTitle: 'Photovoltaic Physics & Agrivoltaics',
+                        instruction: 'An agrivoltaic solar farm in Marlborough mounts elevated bifacial photovoltaic panels above sheep pasture. Surprisingly, panels often produce higher peak efficiency on crisp, sunny 14 °C spring days than on scorching 34 °C afternoons. Why?',
+                        visualHTML: '<div class="text-6xl">☀️</div>',
+                        options: [
+                            'Photovoltaic cells convert light photons—not heat—into direct current, and elevated semiconductor temperatures increase internal resistance and reduce cell voltage output.',
+                            'Solar panels require sub-zero frost on their glass surface to magnify incoming sunlight through ice crystals onto the silicon wafers.',
+                            'Grazing sheep beneath the arrays absorb excess infrared heat from the power inverters, stopping the solar panels from switching into nighttime standby.'
+                        ],
+                        correctAnswer: 'Photovoltaic cells convert light photons—not heat—into direct current, and elevated semiconductor temperatures increase internal resistance and reduce cell voltage output.',
+                        hint: 'Separate solar irradiance (photon flux driving electron excitation across silicon’s bandgap) from cell temperature (which narrows bandgap and lowers open-circuit voltage).',
+                        successMsg: 'Principle Synthesis: PV generation is driven by photon flux rather than ambient warmth; cooler air and grazed vegetation underneath panels reduce cell heating, lifting electrical conversion efficiency.'
+                    },
+                    {
+                        conceptId: 35,
+                        conceptTitle: 'Wind Turbine Aerodynamics & Cut-Out Limits',
+                        instruction: 'On exposed ridgelines near Te Whanganui-a-Tara, utility wind turbines pitch their aerofoil blades continuously and feather to a halt during severe 95 km/h gales. Why do engineers shut turbines down precisely when wind energy is highest?',
+                        visualHTML: '<div class="text-6xl">🌬️</div>',
+                        options: [
+                            'Because wind power scales with the cube of velocity (v³), extreme gusts impose destructive structural bending and gearbox loads unless blades feather past cut-out speed.',
+                            'Because aerofoil blades stop generating aerodynamic lift above 50 km/h and rely purely on flat drag resistance to spin the rotor.',
+                            'Because high-speed winds pull electrons backward out of the national grid unless brakes lock the generator below rated voltage.'
+                        ],
+                        correctAnswer: 'Because wind power scales with the cube of velocity (v³), extreme gusts impose destructive structural bending and gearbox loads unless blades feather past cut-out speed.',
+                        hint: 'Apply the cubic wind-power relationship P ∝ v³: evaluate what doubling wind speed does to both available kinetic power and structural forces on blades and towers.',
+                        successMsg: 'Principle Synthesis: Aerofoil pitch control optimises lift across normal winds, while cut-out feathering protects blades, towers, and drivetrains from extreme cubic-scaling storm loads.'
+                    }
+                ]
+            },
+            {
+                id: 8,
+                title: '8. Stem: Smart Grids, Transit & Geomatics',
+                icon: '🔋',
+                subject: 'Intelligent Infrastructure (36–40)',
+                soloLevel: 'SOLO Relational • Merit',
+                characterId: 'svg-ruru',
+                questions: [
+                    {
+                        conceptId: 36,
+                        conceptTitle: 'Managed EV Charging & Transformer Limits',
+                        instruction: 'If eighty percent of households on an older suburban street plug in fast EV chargers at 6:00 pm alongside dinner cooking, local lines companies face costly upgrades. How does smart off-peak charging defer billions in network reinforcement?',
+                        visualHTML: '<div class="text-6xl">🔋</div>',
+                        options: [
+                            'Shifting flexible EV charging into low-demand overnight troughs keeps peak current within existing street transformer thermal limits while absorbing surplus night wind.',
+                            'Overnight electricity carries higher grid frequency that doubles lithium-ion battery capacity without drawing extra kilowatt-hours from the substation.',
+                            'Smart chargers disconnect homes completely from the lines network overnight, charging vehicle packs solely through rooftop solar panels in the dark.'
+                        ],
+                        correctAnswer: 'Shifting flexible EV charging into low-demand overnight troughs keeps peak current within existing street transformer thermal limits while absorbing surplus night wind.',
+                        hint: 'Distinguish total daily energy (kWh) from instantaneous peak power (kW), which determines whether local cables and transformers overheat.',
+                        successMsg: 'Principle Synthesis: Distribution infrastructure is sized for peak kW demand rather than average load; time-of-use and managed EV charging flatten peaks, unlocking latent overnight grid headroom.'
+                    },
+                    {
+                        conceptId: 37,
+                        conceptTitle: 'Bidirectional Smart Grids & DER Control',
+                        instruction: 'Historically, electricity flowed one way from central generators to passive homes. As rooftop solar, home batteries, and vehicle-to-grid chargers proliferate, why must lines companies deploy bidirectional SCADA telemetry and smart inverters?',
+                        visualHTML: '<div class="text-6xl">🧠</div>',
+                        options: [
+                            'Unregulated midday solar export can push local feeder voltage above safe limits, so real-time monitoring and smart inverters regulate voltage and dispatch storage where needed.',
+                            'Bidirectional meters physically convert residential AC wiring into low-voltage DC so homes no longer require circuit breakers or earth stakes.',
+                            'Smart grids permanently island every household from the national transmission network, making central hydro and geothermal stations obsolete.'
+                        ],
+                        correctAnswer: 'Unregulated midday solar export can push local feeder voltage above safe limits, so real-time monitoring and smart inverters regulate voltage and dispatch storage where needed.',
+                        hint: 'Consider what happens to voltage along a suburban feeder line when dozens of houses export peak midday solar back toward a transformer designed for one-way drop.',
+                        successMsg: 'Principle Synthesis: Bidirectional grids transform passive consumers into distributed energy resources; real-time visibility and reactive-power smart inverters maintain voltage stability and support rapid fault restoration.'
+                    },
+                    {
+                        conceptId: 38,
+                        conceptTitle: 'Geometric Capacity of Rapid Transit',
+                        instruction: 'An urban corridor carries 3.5-metre-wide traffic lanes into a constrained CBD bounded by harbour and hills. Why does converting one general lane to a frequent electric rapid-transit corridor move vastly more commuters than keeping private cars?',
+                        visualHTML: '<div class="text-6xl">🚌</div>',
+                        options: [
+                            'Single-occupancy cars require large moving safety buffers per person, whereas high-capacity buses or rail pack five to ten times the passenger throughput into the same lane geometry.',
+                            'Electric buses travel at twice the urban speed limit of private vehicles because dedicated lanes are exempt from intersection traffic signals.',
+                            'Removing one car lane forces every remaining motorist onto longer rural detours, permanently halving total regional travel demand within a month.'
+                        ],
+                        correctAnswer: 'Single-occupancy cars require large moving safety buffers per person, whereas high-capacity buses or rail pack five to ten times the passenger throughput into the same lane geometry.',
+                        hint: 'Calculate square metres of road space required per seated traveller—including safe following headway—for sixty cars versus one articulated bus or light-rail vehicle.',
+                        successMsg: 'Principle Synthesis: Urban transport is ultimately a geometric space problem; dedicated rapid transit multiplies people moved per metre of corridor width while slashing per-passenger congestion and carbon intensity.'
+                    },
+                    {
+                        conceptId: 39,
+                        conceptTitle: 'Conflict-Point Geometry in Roundabouts',
+                        instruction: 'Road-safety engineers frequently convert high-crash rural crossroads into modern single-lane roundabouts, often cutting fatal and serious injuries by over 70%. What geometric change drives this steep crash reduction?',
+                        visualHTML: '<div class="text-6xl">🔄</div>',
+                        options: [
+                            'Entry deflection forces lower approach speeds while circular one-way flow reduces thirty-two severe four-way conflict points to eight low-angle merge and diverge zones.',
+                            'Eliminating traffic signals removes driver hesitation, allowing vehicles to cross the central island at highway speed without yielding.',
+                            'Modern roundabouts increase the number of ninety-degree crossing paths so drivers must brake to a full stop at every exit.'
+                        ],
+                        correctAnswer: 'Entry deflection forces lower approach speeds while circular one-way flow reduces thirty-two severe four-way conflict points to eight low-angle merge and diverge zones.',
+                        hint: 'Analyse both the velocity vector (approach deflection slowing entry) and collision angle (eliminating high-energy head-on and T-bone crossing points).',
+                        successMsg: 'Principle Synthesis: Roundabouts combine speed-reducing deflection with geometric elimination of head-on and right-angle crossing conflicts, converting catastrophic crash geometries into low-speed glancing interactions.'
+                    },
+                    {
+                        conceptId: 40,
+                        conceptTitle: 'Precision Geomatics & Gravity Gradients',
+                        instruction: 'Before trenching a 1.8-kilometre gravity sewer across flat coastal land in Ōtautahi, licensed surveyors establish millimetre-accurate GNSS and total-station benchmarks. What two operational failures does precision geomatics prevent?',
+                        visualHTML: '<div class="text-6xl">📐</div>',
+                        options: [
+                            'Preventing flat or reverse pipe gradients that cause solids deposition and sewage backups, while keeping trenches clear of cadastral boundaries and live buried utilities.',
+                            'Ensuring underground sewer pipes remain strictly horizontal with zero slope so wastewater velocity stays close to zero between pump stations.',
+                            'Calibrating local soil fertility so roadside grass regrows faster once civil contractors backfill the excavated road corridor.'
+                        ],
+                        correctAnswer: 'Preventing flat or reverse pipe gradients that cause solids deposition and sewage backups, while keeping trenches clear of cadastral boundaries and live buried utilities.',
+                        hint: 'Check what minimum slope a gravity-fed sanitary pipe requires to sustain self-cleansing flow velocity, alongside the cost of striking buried fibre or gas mains.',
+                        successMsg: 'Principle Synthesis: Gravity drainage operates within tight hydraulic slope tolerances—too flat causes blockages, too steep scours pipes—making precision surveying essential for hydraulic performance and subsurface safety.'
+                    }
+                ]
+            },
+            {
+                id: 9,
+                title: '9. Bloom: Seismic & Coupled Resilience',
+                icon: '🌿',
+                subject: 'Systemic Failure Modes (41–45)',
+                soloLevel: 'SOLO Extended Abstract • Excellence',
+                characterId: 'svg-takahe',
+                questions: [
+                    {
+                        conceptId: 41,
+                        conceptTitle: 'Seismic Base Isolation & Period Shifting',
+                        instruction: 'Located near active faults in Te Whanganui-a-Tara, Te Papa rests on lead-rubber base-isolation bearings invented in Aotearoa. Why does decoupling the building on flexible bearings outperform simply making the superstructure stiffer and heavier?',
+                        visualHTML: '<div class="text-6xl">🏢</div>',
+                        options: [
+                            'Rubber layers lengthen the building’s natural vibration period away from peak ground-shaking frequencies while lead cores dissipate seismic energy as heat, slashing floor accelerations.',
+                            'Rigidly bolting a heavier concrete frame directly into bedrock prevents ground waves from entering the structure, keeping upper floors completely motionless during rupture.',
+                            'Lead-rubber bearings lift the museum vertically off its foundations during tremors so gravity stops acting on structural columns until shaking ends.'
+                        ],
+                        correctAnswer: 'Rubber layers lengthen the building’s natural vibration period away from peak ground-shaking frequencies while lead cores dissipate seismic energy as heat, slashing floor accelerations.',
+                        hint: 'Ask yourself: if an earthquake shakes stiff buildings violently near their resonant frequency, what happens to inertial forces (F = ma) when you instead lengthen the natural period and add hysteretic damping?',
+                        successMsg: 'Principle Synthesis: Base isolation shifts a building’s fundamental period out of the earthquake’s high-energy resonance band while lead cores absorb energy plastically—protecting both structure and fragile contents.'
+                    },
+                    {
+                        conceptId: 42,
+                        conceptTitle: 'Hydrostatic Pressure & Dam Uplift Control',
+                        instruction: 'A concrete gravity dam impounds a 70-metre-deep hydroelectric gorge. Beyond tapering the concrete cross-section much thicker at the base, why do engineers drill internal drainage galleries through the dam foundation?',
+                        visualHTML: '<div class="text-6xl">🌊</div>',
+                        options: [
+                            'Hydrostatic lateral force rises linearly with depth (ρgh) requiring a wide base, while foundation seepage creates upward uplift pressure that drainage galleries relieve to prevent sliding.',
+                            'Water density doubles near the bottom of deep alpine reservoirs, requiring hollow galleries to lighten the concrete wall so it floats gently on bedrock.',
+                            'Drainage galleries pump river water backward over the spillway crest to ensure water pressure stays uniform from the reservoir surface to the river bed.'
+                        ],
+                        correctAnswer: 'Hydrostatic lateral force rises linearly with depth (ρgh) requiring a wide base, while foundation seepage creates upward uplift pressure that drainage galleries relieve to prevent sliding.',
+                        hint: 'Think beyond the horizontal triangular push against the dam face: what happens to a gravity dam’s stabilising weight if pressurised reservoir water seeps underneath its foundation footprint?',
+                        successMsg: 'Principle Synthesis: Gravity dams resist depth-increasing hydrostatic thrust (P = ρgh) through self-weight and base friction; relieving subsurface pore uplift via drainage galleries preserves that critical sliding resistance.'
+                    },
+                    {
+                        conceptId: 43,
+                        conceptTitle: 'Positive Pressure & Cross-Connection Integrity',
+                        instruction: 'After a major earthquake fractures both potable water mains and adjacent gravity sewers in a Liquefaction Zone, councils immediately issue boil-water notices even after taps begin running again. What hydraulic vulnerability triggers this precaution?',
+                        visualHTML: '<div class="text-6xl">🚱</div>',
+                        options: [
+                            'Loss of positive pressure inside cracked drinking-water pipes allows negative suction transients to draw contaminated groundwater or sewage inward through fractures.',
+                            'Boiling tap water removes dissolved concrete dust and lowers excess hydraulic pressure so domestic hot-water cylinders do not rupture.',
+                            'Potable mains and sanitary sewers share the same underground tunnel by design, relying solely on opposing flow directions to keep water separate.'
+                        ],
+                        correctAnswer: 'Loss of positive pressure inside cracked drinking-water pipes allows negative suction transients to draw contaminated groundwater or sewage inward through fractures.',
+                        hint: 'When a pressurised pipe loses pressure and drains downhill, which direction does fluid move across a tiny crack surrounded by saturated, sewage-contaminated soil?',
+                        successMsg: 'Principle Synthesis: Physical separation is paired with continuous positive internal pressure so leaks push clean water out; depressurisation reverses that pressure gradient, risking pathogen intrusion until lines are flushed and verified.'
+                    },
+                    {
+                        conceptId: 44,
+                        conceptTitle: 'Blue-Green Infrastructure & Thermal Co-Benefits',
+                        instruction: 'A densifying city centre faces both recurring flash floods from intense rainfall and rising summer electricity spikes from office air conditioning. How do engineered native green roofs and urban tree canopies address both pressures simultaneously?',
+                        visualHTML: '<div class="text-6xl">🌿</div>',
+                        options: [
+                            'Substrate layers detain storm surges to relieve overloaded pipes, while shading and plant evapotranspiration cool urban microclimates and cut peak building cooling demand.',
+                            'Vegetated roofs eliminate the need for waterproof roof membranes and structural drainage pipes by locking all annual rainfall permanently inside plant stems.',
+                            'Dark soil substrates absorb more solar radiation than white reflective roofs, trapping heat inside top-floor offices to cut summer air-conditioning loads.'
+                        ],
+                        correctAnswer: 'Substrate layers detain storm surges to relieve overloaded pipes, while shading and plant evapotranspiration cool urban microclimates and cut peak building cooling demand.',
+                        hint: 'Ask how one nature-based intervention links two seemingly separate urban systems—stormwater hydrographs and peak summer electrical cooling loads—without claiming it replaces all grey infrastructure.',
+                        successMsg: 'Principle Synthesis: Blue-green infrastructure delivers multi-system co-benefits—buffering storm runoff peaks while mitigating urban heat islands through evapotranspiration—complementing engineered drainage and grid capacity.'
+                    },
+                    {
+                        conceptId: 45,
+                        conceptTitle: 'Cascading Failure & Black-Start Grid Recovery',
+                        instruction: 'Following a catastrophic regional blackout, backup batteries at cell towers expire within hours, municipal water pumps halt, and fuel stations cannot pump diesel for hospital generators. What systemic lesson governs critical-infrastructure recovery planning?',
+                        visualHTML: '<div class="text-6xl">🤝</div>',
+                        options: [
+                            'Because lifelines exhibit circular dependencies, resilient regions maintain islandable black-start generation, priority restoration tiers, and multi-day onsite fuel or battery reserves at critical hubs.',
+                            'Electric grids should always restore residential street lighting before water treatment plants and substations so emergency drivers can inspect roads visually.',
+                            'Increasing cable voltage during a blackout automatically restarts disconnected generators without needing frequency synchronisation or load sequencing.'
+                        ],
+                        correctAnswer: 'Because lifelines exhibit circular dependencies, resilient regions maintain islandable black-start generation, priority restoration tiers, and multi-day onsite fuel or battery reserves at critical hubs.',
+                        hint: 'Reflect on circular deadlocks: if power plants need communications and fuel, and fuel pumps and cell towers need power, how can a grid ever bootstrap itself from zero?',
+                        successMsg: 'Principle Synthesis: Tightly coupled lifelines suffer cascading failures unless engineered with decoupled resilience—islanded black-start stations, synchronised load restoration, and autonomous reserves at water, comms, and medical hubs.'
+                    }
+                ]
+            },
+            {
+                id: 10,
+                title: '10. Bloom: Kaitiakitanga & Systems Leadership',
+                icon: '🏆',
+                subject: 'Governance & Ethical Design (46–50)',
+                soloLevel: 'SOLO Extended Abstract • Excellence',
+                characterId: 'svg-piwakawaka',
+                questions: [
+                    {
+                        conceptId: 46,
+                        conceptTitle: 'Marine Corrosion & Dark-Sky Ecological Design',
+                        instruction: 'As Lead Designer on a foggy coastal highway viaduct near a seabird colony in Aotearoa, you must specify coatings and night-time lighting. Which integrated design reconciles driver visibility, structural durability, and ecological kaitiakitanga?',
+                        visualHTML: '<div class="text-6xl">🌉</div>',
+                        options: [
+                            'Marine-grade anti-corrosion steel protection paired with retroreflective lane guidance and downward-shielded warm-spectrum LEDs that curb both driver glare and seabird disorientation.',
+                            'High-intensity upward-angled blue-white floodlights that punch through dense coastal mist while drying salt spray off untreated structural steel girders.',
+                            'Removing all lighting and reflective markers along the viaduct so nocturnal wildlife remains undisturbed, relying exclusively on vehicle high-beam headlights.'
+                        ],
+                        correctAnswer: 'Marine-grade anti-corrosion steel protection paired with retroreflective lane guidance and downward-shielded warm-spectrum LEDs that curb both driver glare and seabird disorientation.',
+                        hint: 'How can optical geometry and light spectrum solve a seeming clash between human road safety in fog and the biology of nocturnal coastal birds—while accounting for salt-laden air?',
+                        successMsg: 'Principle Synthesis: Thoughtful systems engineering resolves competing objectives—shielded warm LEDs and retroreflectors minimise fog scatter and wildlife attraction while marine-grade coatings protect structural longevity.'
+                    },
+                    {
+                        conceptId: 47,
+                        conceptTitle: 'Induced Demand & Land-Use Integration',
+                        instruction: 'A rapidly growing metropolitan region proposes widening its main arterial motorway from four to eight lanes to end daily congestion permanently. Why do transport economists warn that road widening alone typically fails within five to ten years?',
+                        visualHTML: '<div class="text-6xl">🚝</div>',
+                        options: [
+                            'Expanded road capacity triggers induced demand—encouraging car-dependent sprawl and modal shift away from transit—whereas pairing rapid electric transit with higher-density land use sustainably scales mobility.',
+                            'Wider motorways increase rolling resistance across asphalt lanes, slowing individual cars until total vehicle throughput falls below the original four-lane road.',
+                            'Commuters stop driving entirely once new motorway lanes open, leaving widened corridors permanently empty and financially unviable.'
+                        ],
+                        correctAnswer: 'Expanded road capacity triggers induced demand—encouraging car-dependent sprawl and modal shift away from transit—whereas pairing rapid electric transit with higher-density land use sustainably scales mobility.',
+                        hint: 'Think of travel demand as elastic rather than fixed: if you temporarily cut car travel time without upgrading transit or housing proximity, how do households and developers respond over a decade?',
+                        successMsg: 'Principle Synthesis: Induced demand refills widened urban motorways as land use adapts around cars; durable congestion and emissions relief requires integrating frequent electric transit, active-travel feeders, and compact urban growth.'
+                    },
+                    {
+                        conceptId: 48,
+                        conceptTitle: 'Hierarchy of Hazard Controls on Worksites',
+                        instruction: 'A major underground utility trench runs beside an active secondary-school footpath with excavators swinging overhead. Under modern health-and-safety engineering, why are warning signs and hi-vis vests insufficient as primary protection?',
+                        visualHTML: '<div class="text-6xl">🚜</div>',
+                        options: [
+                            'Administrative warnings and PPE sit at the bottom of the Hierarchy of Controls; higher-order engineering controls like physical exclusion barriers, trench shoring, and segregated pedestrian detours eliminate exposure.',
+                            'Warning signs and hi-vis vests legally shift all site safety liability onto passing pedestrians, removing the contractor’s obligation to stabilise trench walls.',
+                            'Silencing reversing alarms and removing fencing speeds up excavation, reducing total project duration enough to eliminate public hazard exposure.'
+                        ],
+                        correctAnswer: 'Administrative warnings and PPE sit at the bottom of the Hierarchy of Controls; higher-order engineering controls like physical exclusion barriers, trench shoring, and segregated pedestrian detours eliminate exposure.',
+                        hint: 'Ask what happens when human attention inevitably lapses: which layer of protection still prevents a fatality—a sign telling someone to be careful, or a physical barrier making contact impossible?',
+                        successMsg: 'Principle Synthesis: The Hierarchy of Controls prioritises elimination, substitution, and physical engineering barriers over human-dependent rules and PPE—creating fail-safe separation around heavy plant and excavations.'
+                    },
+                    {
+                        conceptId: 49,
+                        conceptTitle: '50-Year Lifecycle Equity & Te Tiriti Partnership',
+                        instruction: 'You are advising a regional infrastructure board on a fifty-year climate-adaptation masterplan covering flood defences, energy resilience, and coastal retreat. Which governance framework produces the most durable, socially legitimate outcomes in Aotearoa?',
+                        visualHTML: '<div class="text-6xl">💛</div>',
+                        options: [
+                            'Co-designing adaptive pathways early with mana whenua and communities—integrating mātauranga Māori, engineering resilience, kaitiakitanga for Papatūānuku, and equitable investment across all neighbourhoods.',
+                            'Selecting whichever rigid concrete seawall option carries the lowest upfront ten-year capital cost while deferring coastal equity and ecological restoration to future generations.',
+                            'Concentrating resilience upgrades exclusively in high-value commercial districts so private property insurers fund all remaining residential water and power networks.'
+                        ],
+                        correctAnswer: 'Co-designing adaptive pathways early with mana whenua and communities—integrating mātauranga Māori, engineering resilience, kaitiakitanga for Papatūānuku, and equitable investment across all neighbourhoods.',
+                        hint: 'When infrastructure spans fifty to one hundred years under rising seas, what happens to technical plans that ignore intergenerational equity, ecological limits, or Te Tiriti partnerships?',
+                        successMsg: 'Principle Synthesis: Enduring infrastructure is socio-technical as well as physical; early Te Tiriti partnership, mātauranga Māori, adaptive design, and equitable access build resilient communities alongside Papatūānuku.'
+                    },
+                    {
+                        conceptId: 50,
+                        conceptTitle: 'Systems Literacy & Democratic Stewardship',
+                        instruction: 'Final Synthesis with Kererū: As Aotearoa navigates decarbonisation, ageing pipes, and climate extremes over the coming decades, why does systems-level infrastructure literacy matter for every senior student—not only future civil or electrical engineers?',
+                        visualHTML: '<div class="text-6xl">👷‍♀️</div>',
+                        options: [
+                            'Because major energy, transport, and water choices involve public trade-offs across carbon, cost, resilience, and fairness that require informed citizens, voters, and kaitiaki to evaluate critically.',
+                            'Because modern infrastructure networks in Aotearoa are largely complete and static, requiring only passive public compliance rather than democratic scrutiny or innovation.',
+                            'Because understanding engineering constraints allows individual households to opt out of collective civic governance and replace public lifelines permanently.'
+                        ],
+                        correctAnswer: 'Because major energy, transport, and water choices involve public trade-offs across carbon, cost, resilience, and fairness that require informed citizens, voters, and kaitiaki to evaluate critically.',
+                        hint: 'Consider who ultimately funds, votes on, and lives with fifty-year infrastructure decisions—and why separating technical literacy from civic citizenship weakens both.',
+                        successMsg: 'Principle Synthesis: Tino Pai Rawa Atu! Infrastructure choices encode society’s values in steel, water, and watts; systems literacy empowers you to evaluate real trade-offs and champion a clean, resilient, equitable Aotearoa.'
+                    }
+                ]
+            }
+        ];
+
+        /* =========================================================================
+         * 5. SVG SCOPING, VISUAL EFFECTS, TRANSITION HYGIENE & UI RENDERING
+         * ========================================================================= */
+        // D-01 Fix: Uniquely scope Flagship Kererū gradient IDs per mount point (zero DOM ID collisions)
+        function getScopedKereruSvg(prefix, customClass = null) {
+            const tpl = document.getElementById('svg-kereru');
+            if (!tpl) return '';
+            let markup = tpl.innerHTML
+                .replace(/id="kereruHeadGrad"/g, `id="${prefix}-head-grad"`)
+                .replace(/url\(#kereruHeadGrad\)/g, `url(#${prefix}-head-grad)`)
+                .replace(/id="kereruSheenGrad"/g, `id="${prefix}-sheen-grad"`)
+                .replace(/url\(#kereruSheenGrad\)/g, `url(#${prefix}-sheen-grad)`)
+                .replace(/id="kereruWingGrad"/g, `id="${prefix}-wing-grad"`)
+                .replace(/url\(#kereruWingGrad\)/g, `url(#${prefix}-wing-grad)`);
+            if (customClass) {
+                markup = markup.replace(/class="[^"]*"/, `class="${customClass}"`);
+            }
+            return markup;
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function burstCanopyConfetti(x, y) {
+            const symbols = ['🌿', '⚡', '🌉', '📐', '🔋', '✨'];
+            for (let i = 0; i < 16; i++) {
+                const particle = document.createElement('div');
+                particle.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                particle.className = 'particle drop-shadow-sm';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 65 + Math.random() * 125;
+                particle.style.setProperty('--tx', `calc(-50% + ${Math.cos(angle) * velocity}px)`);
+                particle.style.setProperty('--ty', `calc(-50% + ${Math.sin(angle) * velocity}px)`);
+                particle.style.setProperty('--rot', `${Math.random() * 240 - 120}deg`);
+
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 880);
+            }
+        }
+
+        function showFieldClueBanner(type, message) {
+            const banner = document.getElementById('field-clue-banner');
+            const textEl = document.getElementById('field-clue-text');
+            if (!banner || !textEl) return;
+
+            banner.classList.remove(
+                'hidden',
+                'bg-rose-50', 'border-rose-300', 'text-rose-950',
+                'bg-emerald-50', 'border-emerald-400', 'text-emerald-950'
+            );
+
+            if (type === 'hint') {
+                banner.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+                textEl.innerText = `🧭 Analytical Hint: ${message}`;
+            } else {
+                banner.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
+                textEl.innerText = `✅ ${message}`;
+            }
+        }
+
+        function hideFieldClueBanner() {
+            const banner = document.getElementById('field-clue-banner');
+            const textEl = document.getElementById('field-clue-text');
+            if (banner) banner.classList.add('hidden');
+            if (textEl) textEl.innerText = '';
+        }
+
+        function hideLoadingOverlayImmediate() {
+            if (levelTransitionTimer) {
+                clearTimeout(levelTransitionTimer);
+                levelTransitionTimer = null;
+            }
+            if (loadingFadeTimer) {
+                clearTimeout(loadingFadeTimer);
+                loadingFadeTimer = null;
+            }
+            const loader = document.getElementById('loading-overlay');
+            if (loader) {
+                loader.classList.add('opacity-0', 'hidden');
+                loader.classList.remove('flex', 'pointer-events-auto');
+            }
+        }
+
+        function showModalAnimated(modalId, boxId) {
+            if (modalHideTimer) {
+                clearTimeout(modalHideTimer);
+                modalHideTimer = null;
+            }
+            const modal = document.getElementById(modalId);
+            const box = document.getElementById(boxId);
+            if (!modal || !box) return;
+            modal.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                box.classList.remove('scale-90');
+            });
+        }
+
+        function hideModalAnimated(modalId, boxId) {
+            const modal = document.getElementById(modalId);
+            const box = document.getElementById(boxId);
+            if (!modal || !box) return;
+            box.classList.add('scale-90');
+            modalHideTimer = setTimeout(() => {
+                modal.classList.add('hidden');
+                modalHideTimer = null;
+            }, 200);
+        }
+
+        function updateAutoReadButtonUI() {
+            const btn = document.getElementById('btn-toggle-autoread');
+            if (!btn) return;
+            btn.setAttribute('aria-pressed', String(GameState.autoReadEnabled));
+            if (GameState.autoReadEnabled) {
+                btn.innerText = 'Auto-Read: ON';
+                btn.classList.remove('bg-slate-600');
+                btn.classList.add('bg-emerald-700');
+            } else {
+                btn.innerText = 'Auto-Read: OFF';
+                btn.classList.remove('bg-emerald-700');
+                btn.classList.add('bg-slate-600');
+            }
+        }
+
+        // D-04 Fix: Reflect isolated QA Unlock toggle without mutating earned unlockedLevel
+        function resetQaUnlockButton() {
+            const icon = document.getElementById('qa-unlock-icon');
+            const label = document.getElementById('qa-unlock-label');
+            const btn = document.getElementById('btn-qa-unlock');
+            if (!icon || !label || !btn) return;
+
+            if (GameState.qaUnlockAll) {
+                icon.innerText = '✅';
+                label.innerText = 'All 10 Unlocked';
+                btn.classList.remove('bg-slate-800', 'text-emerald-200', 'hover:bg-slate-700');
+                btn.classList.add('bg-emerald-800', 'text-white', 'hover:bg-emerald-700');
+            } else {
+                icon.innerText = '🔓';
+                label.innerText = 'QA Unlock All';
+                btn.classList.remove('bg-emerald-800', 'text-white', 'hover:bg-emerald-700');
+                btn.classList.add('bg-slate-800', 'text-emerald-200', 'hover:bg-slate-700');
+            }
+        }
+
+        function returnToHub() {
+            stopSpeech();
+            hideLoadingOverlayImmediate();
+            hideFieldClueBanner();
+            GameState.currentScreen = 'hub';
+            GameState.isTransitioning = false;
+
+            const screenLevel = document.getElementById('screen-level');
+            const screenHub = document.getElementById('screen-hub');
+            screenLevel.classList.remove('slide-in-right', 'slide-out-left');
+            screenLevel.classList.add('slide-out-right');
+            screenHub.classList.remove('slide-out-left', 'slide-out-right');
+            screenHub.classList.add('slide-in-right');
+            renderHub();
+        }
+
+        function renderHub() {
+            const container = document.getElementById('map-nodes');
+            container.innerHTML = '';
+            resetQaUnlockButton();
+
+            const clearedCount = Object.keys(GameState.completedModules).length;
+            const progressPill = document.getElementById('hub-progress-pill');
+            if (progressPill) {
+                progressPill.innerText = `📊 Modules Cleared: ${clearedCount} / ${levelsData.length}`;
+            }
+
+            levelsData.forEach((level) => {
+                const isLocked = !GameState.qaUnlockAll && level.id > GameState.unlockedLevel;
+                const bestScore = GameState.completedModules[level.id];
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.disabled = isLocked; // Native accessibility semantics for locked nodes
+                btn.className = `game-btn p-4 sm:p-5 rounded-2xl border-2 text-left flex items-center gap-3.5 sm:gap-4 w-full ${
+                    isLocked
+                        ? 'bg-slate-200/80 border-slate-300 level-locked text-slate-400'
+                        : 'bg-white/95 border-emerald-700/20 hover:border-teal-600 hover:bg-emerald-50/40 shadow-md'
+                }`;
+
+                const badgeHtml = typeof bestScore === 'number'
+                    ? `<span class="inline-block bg-emerald-100 text-emerald-900 border border-emerald-300 rounded-full px-2.5 py-0.5 text-[11px] font-bold">✓ ${bestScore}/5 First-Try</span>`
+                    : `<span class="inline-block bg-fuchsia-50 text-fuchsia-900 border border-fuchsia-200 rounded-full px-2.5 py-0.5 text-[11px] font-bold">${level.soloLevel.split('•')[1]?.trim() || 'Active'}</span>`;
+
+                btn.innerHTML = `
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-2xl sm:text-3xl shrink-0 ${
+                        isLocked ? 'bg-slate-300/70' : 'bg-emerald-50 border border-emerald-200'
+                    }">${isLocked ? '🔒' : level.icon}</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-base sm:text-xl text-slate-900 truncate serif-heading">${level.title}</div>
+                        <div class="flex flex-wrap items-center gap-2 mt-1">
+                            <span class="text-xs sm:text-sm font-bold uppercase tracking-wider ${
+                                isLocked ? 'text-slate-400' : 'text-teal-800'
+                            }">${isLocked ? 'Locked' : level.subject}</span>
+                            ${isLocked ? '' : badgeHtml}
+                        </div>
+                    </div>
+                `;
+                if (!isLocked) btn.onclick = () => loadLevel(level);
+                container.appendChild(btn);
+            });
+        }
+
+        function loadLevel(level, isNextQuestion = false) {
+            GameState.currentLevelObj = level;
+            GameState.currentScreen = 'level';
+            GameState.isTransitioning = false;
+            GameState.currentQuestionMissed = false;
+            hideFieldClueBanner();
+
+            if (!isNextQuestion) {
+                GameState.currentQuestionIndex = 0;
+                GameState.moduleFirstTryCount = 0;
+                const screenHub = document.getElementById('screen-hub');
+                const screenLevel = document.getElementById('screen-level');
+                screenHub.classList.remove('slide-in-right', 'slide-out-right');
+                screenHub.classList.add('slide-out-left');
+                screenLevel.classList.remove('slide-out-right', 'slide-out-left');
+                screenLevel.classList.add('slide-in-right');
+            }
+
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+
+            // Editorial numbered milestone pips (5 per module)
+            const progressContainer = document.getElementById('level-progress');
+            progressContainer.innerHTML = '';
+            for (let i = 0; i < level.questions.length; i++) {
+                const pip = document.createElement('span');
+                pip.innerText = i < GameState.currentQuestionIndex ? '✓' : String(i + 1);
+                const stateClass =
+                    i < GameState.currentQuestionIndex
+                        ? 'pip-complete'
+                        : i === GameState.currentQuestionIndex
+                        ? 'pip-active'
+                        : 'pip-pending';
+                pip.className = `w-5 h-5 sm:w-7 sm:h-7 rounded-full border text-[10px] sm:text-xs font-extrabold inline-flex items-center justify-center ${stateClass}`;
+                progressContainer.appendChild(pip);
+            }
+
+            document.getElementById('solo-badge').innerText = level.soloLevel;
+            document.getElementById('concept-badge').innerText = `Concept #${currentQ.conceptId} • ${currentQ.conceptTitle}`;
+            document.getElementById('level-instruction').innerText = currentQ.instruction;
+            document.getElementById('level-visual').innerHTML = currentQ.visualHTML;
+
+            const charHost = document.getElementById('level-character');
+            if (level.characterId === 'svg-kereru') {
+                charHost.innerHTML = getScopedKereruSvg('level-kereru');
+            } else {
+                charHost.innerHTML = document.getElementById(level.characterId).innerHTML;
+            }
+            charHost.className = 'animate-float';
+
+            // Render unbiased Fisher-Yates shuffled tactile editorial cards + 1-tap listen buttons
+            const optionsContainer = document.getElementById('level-options');
+            optionsContainer.innerHTML = '';
+
+            const cardThemes = [
+                'bg-emerald-50/95 border-emerald-300 text-emerald-950 hover:bg-emerald-100/80',
+                'bg-teal-50/95 border-teal-300 text-teal-950 hover:bg-teal-100/80',
+                'bg-fuchsia-50/80 border-fuchsia-300 text-fuchsia-950 hover:bg-fuchsia-100/75'
+            ];
+
+            const shuffledOptions = shuffleArray(currentQ.options);
+
+            shuffledOptions.forEach((opt, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-stretch gap-2 sm:gap-3 w-full';
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `option-answer-btn game-btn ${cardThemes[idx % cardThemes.length]} font-semibold text-sm sm:text-lg py-3.5 px-4 sm:py-4 sm:px-5 rounded-2xl border-2 flex-1 h-auto min-h-[76px] sm:min-h-[84px] whitespace-normal break-words leading-snug flex items-center justify-start text-left shadow-sm relative overflow-hidden`;
+                btn.innerHTML = `<span class="relative z-10">${opt}</span>`;
+                btn.onclick = () => checkAnswer(opt, level, btn);
+
+                const ttsOptionBtn = document.createElement('button');
+                ttsOptionBtn.type = 'button';
+                ttsOptionBtn.className = 'option-tts-btn game-btn bg-white hover:bg-emerald-50 border-slate-300 text-emerald-900 rounded-2xl border-2 px-3 sm:px-4 flex items-center justify-center text-lg sm:text-xl shadow-sm shrink-0';
+                ttsOptionBtn.title = 'Listen to this option';
+                ttsOptionBtn.setAttribute('aria-label', 'Listen to option: ' + opt);
+                ttsOptionBtn.innerText = '🔊';
+                ttsOptionBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    if (GameState.isTransitioning) return;
+                    speak(opt, null, btn);
+                };
+
+                row.appendChild(btn);
+                row.appendChild(ttsOptionBtn);
+                optionsContainer.appendChild(row);
+            });
+
+            document.getElementById('level-playarea').scrollTop = 0;
+
+            if (GameState.autoReadEnabled) {
+                speak(currentQ.instruction, null, document.getElementById('instruction-box'));
+            } else {
+                stopSpeech();
+            }
+        }
+
+        function checkAnswer(selected, level, btnElement) {
+            if (GameState.isTransitioning) return;
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+            const allAnswerBtns = document.getElementById('level-options').querySelectorAll('.option-answer-btn');
+            const allTtsBtns = document.getElementById('level-options').querySelectorAll('.option-tts-btn');
+
+            if (selected === currentQ.correctAnswer) {
+                GameState.isTransitioning = true;
+                if (!GameState.currentQuestionMissed) {
+                    GameState.moduleFirstTryCount++;
+                }
+
+                SoundManager.playSuccess();
+                allAnswerBtns.forEach(b => (b.disabled = true));
+                allTtsBtns.forEach(b => (b.disabled = true));
+
+                btnElement.className =
+                    'option-answer-btn game-btn bg-emerald-800 border-emerald-900 text-white font-semibold text-sm sm:text-lg py-3.5 px-4 sm:py-4 sm:px-5 rounded-2xl border-2 flex-1 scale-[1.012] h-auto min-h-[76px] sm:min-h-[84px] whitespace-normal break-words leading-snug flex items-center justify-start text-left z-10 transition-transform duration-300 shadow-lg';
+
+                const rect = btnElement.getBoundingClientRect();
+                burstCanopyConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+                const charEl = document.getElementById('level-character');
+                charEl.classList.remove('animate-float', 'error-shake');
+                charEl.classList.add('animate-verify-pulse');
+
+                showFieldClueBanner('success', currentQ.successMsg);
+
+                const advanceAfterFeedback = () => {
+                    if (GameState.currentScreen !== 'level') return;
+
+                    if (GameState.currentQuestionIndex < level.questions.length - 1) {
+                        const loader = document.getElementById('loading-overlay');
+                        loader.classList.remove('hidden');
+                        loader.classList.add('flex', 'pointer-events-auto');
+                        loadingFadeTimer = setTimeout(() => loader.classList.remove('opacity-0'), 15);
+
+                        levelTransitionTimer = setTimeout(() => {
+                            if (GameState.currentScreen !== 'level') return;
+                            GameState.currentQuestionIndex++;
+                            loadLevel(level, true);
+                            loader.classList.add('opacity-0');
+                            loader.classList.remove('pointer-events-auto');
+                            loadingFadeTimer = setTimeout(() => {
+                                loader.classList.add('hidden');
+                                loader.classList.remove('flex');
+                            }, 300);
+                        }, 750);
+                    } else {
+                        GameState.isTransitioning = false;
+                        const prevBest = GameState.completedModules[level.id] || 0;
+                        GameState.completedModules[level.id] = Math.max(prevBest, GameState.moduleFirstTryCount);
+
+                        if (level.id === levelsData.length) {
+                            saveProgress();
+                            const finaleKereru = document.getElementById('finale-kereru');
+                            if (finaleKereru) finaleKereru.innerHTML = getScopedKereruSvg('finale-kereru');
+                            const finaleBadge = document.getElementById('finale-mastery-badge');
+                            if (finaleBadge) {
+                                finaleBadge.innerText = `Module 10 First-Attempt Diagnostics: ${GameState.moduleFirstTryCount} / ${level.questions.length}`;
+                            }
+                            showModalAnimated('modal-finale', 'finale-box');
+                            if (GameState.autoReadEnabled) {
+                                speak("Tino Pai Rawa Atu! You have completed Kererū's Advanced Energy and Infrastructure Journey and synthesised all 50 concepts of clean engineering and kaitiakitanga.");
+                            }
+                        } else {
+                            if (GameState.unlockedLevel === level.id) {
+                                GameState.unlockedLevel++;
+                            }
+                            saveProgress();
+                            const masteryBadge = document.getElementById('success-mastery-badge');
+                            if (masteryBadge) {
+                                masteryBadge.innerText = `First-Attempt Diagnostics: ${GameState.moduleFirstTryCount} / ${level.questions.length}`;
+                            }
+                            showModalAnimated('modal-success', 'success-box');
+                            if (GameState.autoReadEnabled) {
+                                speak('Ka pai! Module verified. Ready for the next energy and infrastructure module.');
+                            }
+                        }
+                    }
+                };
+
+                if (GameState.autoReadEnabled) {
+                    speak(currentQ.successMsg, advanceAfterFeedback, btnElement);
+                } else {
+                    // Give silent senior readers a comfortable 2.8s window to absorb the Principle Synthesis
+                    levelTransitionTimer = setTimeout(advanceAfterFeedback, 2800);
+                }
+            } else {
+                GameState.currentQuestionMissed = true;
+                SoundManager.playError();
+
+                const originalClass = btnElement.className;
+                btnElement.className =
+                    'option-answer-btn game-btn bg-rose-700 border-rose-800 text-white font-semibold text-sm sm:text-lg py-3.5 px-4 sm:py-4 sm:px-5 rounded-2xl border-2 flex-1 h-auto min-h-[76px] sm:min-h-[84px] whitespace-normal break-words leading-snug flex items-center justify-start text-left shadow-sm';
+                setTimeout(() => {
+                    if (!GameState.isTransitioning) btnElement.className = originalClass;
+                }, 650);
+
+                const charEl = document.getElementById('level-character');
+                charEl.classList.remove('animate-float');
+                void charEl.offsetWidth;
+                charEl.classList.add('error-shake');
+                setTimeout(() => {
+                    charEl.classList.remove('error-shake');
+                    if (!GameState.isTransitioning) charEl.classList.add('animate-float');
+                }, 400);
+
+                // Germane Load Analytical Hint
+                showFieldClueBanner('hint', currentQ.hint);
+                if (GameState.autoReadEnabled) {
+                    speak('Re-examine the variables. Analytical Hint: ' + currentQ.hint, null, document.getElementById('instruction-box'));
+                }
+            }
+        }
+
+        /* =========================================================================
+         * 6. SINGLE-BOUND EVENT LISTENERS & INITIALISATION
+         * ========================================================================= */
+        window.addEventListener('DOMContentLoaded', () => {
+            // Render uniquely scoped miniature flagship Kererū inside the Hub badge (D-01 fix)
+            const miniBadge = document.getElementById('hub-kereru-mini');
+            if (miniBadge) {
+                miniBadge.innerHTML = getScopedKereruSvg('mini-kereru', 'w-6 h-6');
+            }
+
+            loadSavedProgress();
+            updateAutoReadButtonUI();
+            loadVoices();
+            renderHub();
+
+            // D-04 Fix: Non-destructive QA Unlock toggle (never overwrites saved learner progress)
+            document.getElementById('btn-qa-unlock')?.addEventListener('click', () => {
+                GameState.qaUnlockAll = !GameState.qaUnlockAll;
+                resetQaUnlockButton();
+                renderHub();
+            });
+
+            document.getElementById('btn-back')?.addEventListener('click', () => {
+                returnToHub();
+            });
+
+            document.getElementById('btn-next')?.addEventListener('click', () => {
+                stopSpeech();
+                hideModalAnimated('modal-success', 'success-box');
+                returnToHub();
+            });
+
+            document.getElementById('btn-restart')?.addEventListener('click', () => {
+                stopSpeech();
+                hideModalAnimated('modal-finale', 'finale-box');
+                GameState.unlockedLevel = 1;
+                GameState.qaUnlockAll = false;
+                GameState.completedModules = {};
+                saveProgress();
+                resetQaUnlockButton();
+                returnToHub();
+            });
+
+            document.getElementById('btn-speech')?.addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                if (isCurrentlySpeaking) {
+                    stopSpeech();
+                    return;
+                }
+                if (GameState.currentScreen === 'hub') {
+                    speak(document.getElementById('hub-instruction').innerText);
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    speak(
+                        GameState.currentLevelObj.questions[GameState.currentQuestionIndex].instruction,
+                        null,
+                        document.getElementById('instruction-box')
+                    );
+                }
+            });
+
+            document.getElementById('btn-speed')?.addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                const mode = SpeechPacing.cycle();
+                document.getElementById('speed-icon').innerText = mode.icon;
+                document.getElementById('speed-label').innerText = mode.label;
+                document.getElementById('btn-speed').title = mode.title;
+
+                if (GameState.currentScreen === 'hub') {
+                    speak(document.getElementById('hub-instruction').innerText);
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    speak(
+                        GameState.currentLevelObj.questions[GameState.currentQuestionIndex].instruction,
+                        null,
+                        document.getElementById('instruction-box')
+                    );
+                }
+            });
+
+            document.getElementById('instruction-box')?.addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    speak(
+                        GameState.currentLevelObj.questions[GameState.currentQuestionIndex].instruction,
+                        null,
+                        document.getElementById('instruction-box')
+                    );
+                }
+            });
+
+            document.getElementById('btn-educator')?.addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                stopSpeech();
+                loadVoices();
+                updateAutoReadButtonUI();
+                showModalAnimated('modal-educator', 'educator-box');
+            });
+
+            document.getElementById('btn-close-educator')?.addEventListener('click', () => {
+                stopSpeech();
+                hideModalAnimated('modal-educator', 'educator-box');
+            });
+
+            document.getElementById('btn-toggle-autoread')?.addEventListener('click', () => {
+                GameState.autoReadEnabled = !GameState.autoReadEnabled;
+                saveProgress();
+                updateAutoReadButtonUI();
+                if (!GameState.autoReadEnabled) stopSpeech();
+            });
+
+            document.getElementById('voice-select')?.addEventListener('change', (e) => {
+                const chosen = availableEnglishVoices.find(v => v.voiceURI === e.target.value);
+                if (chosen) {
+                    currentVoice = chosen;
+                    manualVoiceOverride = true;
+                    updateActiveVoiceBadge();
+                }
+            });
+
+            document.getElementById('btn-test-voice')?.addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                speak("Kia ora! Welcome to Kererū's Advanced Energy and Infrastructure Journey in Aotearoa, where resilient systems engineering and kaitiakitanga come together.");
+            });
+
+            document.getElementById('btn-music')?.addEventListener('click', () => SoundManager.toggleMusic());
+            document.getElementById('btn-sfx')?.addEventListener('click', () => SoundManager.toggleSfx());
+
+            // Subtle decoupled UI click SFX (zero competing click pops over speech or audio buttons)
+            document.body.addEventListener('click', (e) => {
+                const btn = e.target.closest('.game-btn');
+                if (
+                    btn &&
+                    !btn.disabled &&
+                    btn.id !== 'btn-music' &&
+                    btn.id !== 'btn-sfx' &&
+                    btn.id !== 'btn-speech' &&
+                    btn.id !== 'btn-speed' &&
+                    btn.id !== 'btn-test-voice' &&
+                    !btn.classList.contains('option-tts-btn') &&
+                    !btn.classList.contains('option-answer-btn')
+                ) {
+                    SoundManager.playClick();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
